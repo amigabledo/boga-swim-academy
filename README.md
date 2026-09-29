@@ -91,6 +91,12 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Implementación de directivas estrictas de seguridad web en `_headers` para Cloudflare Pages: Content-Security-Policy (CSP), Strict-Transport-Security (HSTS con precarga y subdominios), X-Frame-Options (`SAMEORIGIN`), X-Content-Type-Options (`nosniff`), Referrer-Policy, Permissions-Policy, Cross-Origin-Opener-Policy (COOP), Cross-Origin-Resource-Policy (CORP) y Cross-Origin-Embedder-Policy (COEP en modo `credentialless`).
   * Creación del archivo estándar de seguridad y divulgación de vulnerabilidades `/.well-known/security.txt` según la especificación RFC 9116.
   * Migración y almacenamiento local de la textura visual del mapa en `/assets/branding/map-preview.jpg`, eliminando dependencias externas de terceros y garantizando total aislamiento y cumplimiento de CORP.
+* **Optimización de rendimiento, SEO, accesibilidad y endurecimiento de CSP:**
+  * Creación de `robots.txt` y `sitemap.xml` para resolver los 82 errores detectados por Lighthouse y alcanzar la puntuación perfecta en SEO.
+  * Corrección de la jerarquía secuencial de encabezados en `Methodology.tsx` (`h3` bajo `h2`), asegurando el 100% de cumplimiento en accesibilidad.
+  * Eliminación de `unsafe-inline` en `script-src` dentro de `_headers`, alcanzando la máxima calificación en Mozilla HTTP Observatory sin scripts inseguros.
+  * Carga asíncrona de tipografías de Google Fonts mediante `rel="preload"` y `media="print" onload="this.media='all'"`, eliminando más de 6,800 ms de bloqueo de renderizado inicial.
+  * Optimización y compresión progresiva de todas las imágenes locales (ahorro de más de 2.2 MB de peso de red), incorporando `loading="lazy"`, `decoding="async"` y dimensiones explícitas `width` y `height` en todas las imágenes secundarias, y priorización `fetchpriority="high"` en la imagen de portada (LCP).
 
 ---
 

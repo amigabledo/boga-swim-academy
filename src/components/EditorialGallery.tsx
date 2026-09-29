@@ -27,6 +27,10 @@ export const EditorialGallery: React.FC = () => {
                 alt="Niña feliz con patitos de goma en Boga"
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 src="/assets/gallery/girl-rubber-duckies.jpg"
+                width={500}
+                height={667}
+                loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
             </div>
@@ -38,6 +42,10 @@ export const EditorialGallery: React.FC = () => {
                 alt="Alumna con gorro rosa sonriendo en el agua"
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 src="/assets/gallery/girl-pink-cap-edge.jpg"
+                width={500}
+                height={667}
+                loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
             </div>
@@ -49,6 +57,10 @@ export const EditorialGallery: React.FC = () => {
                 alt="Flotación serena en el agua en Boga"
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 src="/assets/gallery/girl-floating-serene.jpg"
+                width={500}
+                height={667}
+                loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
             </div>
@@ -60,6 +72,10 @@ export const EditorialGallery: React.FC = () => {
                 alt="Nadador descansando en el borde de la piscina"
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 src="/assets/gallery/swimmer-rest-edge.jpg"
+                width={500}
+                height={667}
+                loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
             </div>
@@ -71,6 +87,10 @@ export const EditorialGallery: React.FC = () => {
                 alt="Círculo de coaching con alumnos sentados al borde"
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 src="/assets/gallery/coach-students-circle.jpg"
+                width={800}
+                height={450}
+                loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
               <span className="absolute bottom-2.5 sm:bottom-3 left-3 sm:left-4 text-xs font-semibold text-surface-bright">
@@ -85,6 +105,10 @@ export const EditorialGallery: React.FC = () => {
                 alt="Alumnos orando juntos en el borde de la piscina"
                 className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                 src="/assets/gallery/kids-row-prayer.jpg"
+                width={800}
+                height={450}
+                loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
               <span className="absolute bottom-2.5 sm:bottom-3 left-3 sm:left-4 text-xs font-semibold text-surface-bright">

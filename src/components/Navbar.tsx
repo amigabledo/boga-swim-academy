@@ -45,6 +45,9 @@ export const Navbar: React.FC = () => {
             alt="Boga Swim Academy"
             className="h-10 w-auto object-contain transition-transform group-hover:scale-105 duration-200"
             src="/assets/branding/logo-transparent.png"
+            width={40}
+            height={40}
+            decoding="async"
           />
           <div className="hidden sm:flex flex-col">
             <span className="font-bold text-lg text-primary tracking-tight leading-tight">Boga Swim Academy</span>

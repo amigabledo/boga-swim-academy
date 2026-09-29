@@ -96,6 +96,11 @@ export const Hero: React.FC = () => {
                 alt="Alumnos de Boga Swim Academy en práctica acuática"
                 className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
                 src="/assets/gallery/hero-kids-kicking.jpg"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                width={800}
+                height={1000}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-transparent to-transparent pointer-events-none"></div>
 

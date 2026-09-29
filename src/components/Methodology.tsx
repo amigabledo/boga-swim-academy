@@ -32,9 +32,9 @@ export const Methodology: React.FC = () => {
                 <div className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight leading-none mb-1">
                   43
                 </div>
-                <h4 className="font-bold text-sm text-primary leading-snug mb-1.5">
+                <h3 className="font-bold text-sm text-primary leading-snug mb-1.5">
                   Semanas de instrucción
-                </h4>
+                </h3>
               </div>
               <p className="text-xs text-on-surface-variant leading-relaxed pt-2 border-t border-slate-100">
                 Continuidad todo el año escolar sin pérdidas de ritmo ni retrocesos técnicos.
@@ -56,9 +56,9 @@ export const Methodology: React.FC = () => {
                   <span>1</span>
                   <span className="text-lg font-bold text-secondary">hora</span>
                 </div>
-                <h4 className="font-bold text-sm text-primary leading-snug mb-1.5">
+                <h3 className="font-bold text-sm text-primary leading-snug mb-1.5">
                   De desarrollo por sesión
-                </h4>
+                </h3>
               </div>
               <p className="text-xs text-on-surface-variant leading-relaxed pt-2 border-t border-slate-100">
                 Calentamiento en seco, instrucción técnica y cierre reflexivo en valores.
@@ -79,9 +79,9 @@ export const Methodology: React.FC = () => {
                 <div className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight leading-none mb-1">
                   10
                 </div>
-                <h4 className="font-bold text-sm text-primary leading-snug mb-1.5">
+                <h3 className="font-bold text-sm text-primary leading-snug mb-1.5">
                   Principios bíblicos
-                </h4>
+                </h3>
               </div>
               <p className="text-xs text-on-surface-variant leading-relaxed pt-2 border-t border-slate-100">
                 Un principio por cada mes del año escolar, asimilado de forma práctica en cada sesión.
@@ -102,9 +102,9 @@ export const Methodology: React.FC = () => {
                 <div className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight leading-none mb-1">
                   1:5
                 </div>
-                <h4 className="font-bold text-sm text-primary leading-snug mb-1.5">
+                <h3 className="font-bold text-sm text-primary leading-snug mb-1.5">
                   Ratio entrenador / alumnos
-                </h4>
+                </h3>
               </div>
               <p className="text-xs text-on-surface-variant leading-relaxed pt-2 border-t border-slate-100">
                 Atención minuciosa para que ningún infante quede fuera de la vista y guía del coach.

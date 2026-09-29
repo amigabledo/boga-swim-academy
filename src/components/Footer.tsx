@@ -15,6 +15,10 @@ export const Footer: React.FC = () => {
                   alt="Boga Swim Academy"
                   className="h-9 w-auto object-contain brightness-0 invert"
                   src="/assets/branding/logo-transparent.png"
+                  width={36}
+                  height={36}
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <span className="font-bold text-lg text-surface-container-lowest">Boga Swim Academy</span>

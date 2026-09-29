@@ -247,6 +247,10 @@ export const ProgramsExperience: React.FC = () => {
                   alt={current.imageAlt}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   src={current.image}
+                  width={600}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4 flex flex-wrap items-center justify-between gap-2">
