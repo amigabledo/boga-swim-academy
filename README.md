@@ -81,12 +81,12 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Actualización de la fotografía principal del encabezado con la imagen auténtica del círculo de oración comunitaria en el agua (`hero-prayer-circle.jpg`), corrigiendo el encuadre en móviles (`aspect-[4/5]`, `object-[center_6%]`) para garantizar que ninguna persona ni detalle quede cortado.
   * Corrección del espaciado vertical excesivo en las tarjetas de metodología (cubos de métricas y seguridad).
   * Desduplicación total de fotografías en todo el sitio: sustitución de imágenes repetidas en filosofía (`Storytelling.tsx`) y galería (`EditorialGallery.tsx`) por fotografías auténticas de alta resolución (`girls-praying-boga.jpg`, `coach-baby-learning.jpg`, `kids-row-prayer.jpg`, `girl-pink-cap-edge.jpg`).
-  * Restauración de la altura completa de las fotografías de filosofía (`Storytelling.tsx`), garantizando que abarquen toda la altura vertical de la sección alineadas con las tarjetas de misión, visión y pilares.
-  * Armonización simétrica de los cuadros de metodología (`Methodology.tsx`): balance de proporciones, padding (`p-5`) y escala tipográfica entre las 4 métricas superiores y los 4 peldaños formativos inferiores, logrando una estética uniforme y equilibrada.
-  * Implementación del sistema de animación progresiva al hacer scroll (`ScrollReveal.tsx`): revelado profesional y fluido de secciones, tarjetas y mosaicos con transiciones aceleradas por hardware (`cubic-bezier(0.16, 1, 0.3, 1)`) y efectos escalonados (stagger).
   * Actualización del número oficial de WhatsApp y teléfono a `849-879-1012` en toda la plataforma.
   * Actualización del horario oficial de clases: sábados de 8:30 am a 2:00 pm y miércoles de 4:30 pm a 7:00 pm.
   * Refinamiento pedagógico de la definición de «Bogar» en filosofía (`Storytelling.tsx`), sustituyendo el término «remar» por la acción más amplia y formativa «avanzar hacia lo profundo».
+* **Ajustes de horario y actualización de fotografía principal:**
+  * Reordenamiento del horario de clases en el pie de página (`Footer.tsx`) y sección de ubicación (`LocationSection.tsx`), presentando los miércoles primero que los sábados manteniendo intactos los horarios oficiales.
+  * Integración en la portada principal (`Hero.tsx`) de la fotografía auténtica de alta resolución de los alumnos al borde de la piscina pateando agua (`hero-kids-kicking.jpg`), extraída directamente del repositorio de recursos de Google Drive.
 
 ---
 

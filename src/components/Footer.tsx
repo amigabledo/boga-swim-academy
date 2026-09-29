@@ -160,8 +160,8 @@ export const Footer: React.FC = () => {
                 <span className="material-symbols-outlined text-[18px] text-secondary-container shrink-0 mt-0.5">schedule</span>
                 <div className="flex flex-col gap-0.5">
                   <p className="font-medium text-surface-bright">Horario de clases:</p>
-                  <p className="text-xs text-surface-container-highest/80">Sábados: 8:30 am – 2:00 pm</p>
                   <p className="text-xs text-surface-container-highest/80">Miércoles: 4:30 pm – 7:00 pm</p>
+                  <p className="text-xs text-surface-container-highest/80">Sábados: 8:30 am – 2:00 pm</p>
                 </div>
               </li>
             </ul>

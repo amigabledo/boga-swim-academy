@@ -50,8 +50,8 @@ export const LocationSection: React.FC = () => {
                     <span className="material-symbols-outlined text-secondary-container text-[18px] sm:text-[20px] shrink-0 mt-0.5">schedule</span>
                     <div className="flex flex-col">
                       <span className="font-semibold text-surface-bright">Horario de clases:</span>
-                      <span>Sábados: 8:30 am – 2:00 pm</span>
                       <span>Miércoles: 4:30 pm – 7:00 pm</span>
+                      <span>Sábados: 8:30 am – 2:00 pm</span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2.5 text-xs sm:text-sm">

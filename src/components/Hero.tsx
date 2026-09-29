@@ -93,17 +93,17 @@ export const Hero: React.FC = () => {
           <div className="lg:col-span-5 relative mt-4 lg:mt-0">
             <div className="relative w-full aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-slate-200/60 bg-surface-container group">
               <img
-                alt="Comunidad formativa Boga Swim Academy"
-                className="w-full h-full object-cover object-[center_6%] sm:object-[center_10%] transition-transform duration-500 group-hover:scale-[1.02]"
-                src="/assets/gallery/hero-prayer-circle.jpg"
+                alt="Alumnos de Boga Swim Academy en práctica acuática"
+                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                src="/assets/gallery/hero-kids-kicking.jpg"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-transparent to-transparent pointer-events-none"></div>
 
               <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4 z-20 flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-2 bg-surface-container-lowest/95 backdrop-blur-md border border-white/70 py-2 px-3 rounded-2xl shadow-md">
                   <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-sun-amber text-[18px]">church</span>
-                    <span className="text-xs font-bold text-primary">Oración y valores antes de entrar al agua</span>
+                    <span className="material-symbols-outlined text-sun-amber text-[18px]">pool</span>
+                    <span className="text-xs font-bold text-primary">Iniciación técnica y valores de vida</span>
                   </div>
                   <div className="flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200/50 shrink-0">
                     <span className="material-symbols-outlined text-sun-amber text-[13px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
