@@ -77,6 +77,10 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Mosaico bento auténtico de registro fotográfico real y sección de distinciones de mérito (Honor Fares y Honor Josué).
   * Enlaces directos a WhatsApp oficial de admisiones (`849-679-1032`) y geolocalización en Google Maps.
   * Cumplimiento estricto del estándar de redacción en tipo oración (sentence case).
+* **Ajustes de precisión visual y experiencia móvil:**
+  * Actualización de la fotografía principal del encabezado con la imagen auténtica del círculo de oración comunitaria en el agua (`hero-prayer-circle.jpg`).
+  * Corrección del espaciado vertical excesivo en las tarjetas de metodología (cubos de métricas y seguridad).
+  * Optimización integral de la experiencia visual para dispositivos móviles y tabletas: espaciados laterales adaptativos (`px-4 sm:px-6 lg:px-12`), pestañas con desplazamiento horizontal suave, botones táctiles y columnas colapsables.
 
 ---
 

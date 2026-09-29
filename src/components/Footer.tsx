@@ -4,9 +4,9 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-primary text-surface-bright pt-16 pb-10">
-      <div className="w-full px-6 lg:px-12 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 mb-12">
+    <footer className="w-full bg-primary text-surface-bright pt-12 sm:pt-16 pb-10">
+      <div className="w-full px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 mb-10 sm:mb-12">
           {/* Columna de identidad de la academia */}
           <div className="lg:col-span-4 flex flex-col gap-4">
             <div className="flex items-center gap-3">
@@ -20,7 +20,7 @@ export const Footer: React.FC = () => {
               <span className="font-bold text-lg text-surface-container-lowest">Boga Swim Academy</span>
             </div>
 
-            <p className="text-sm text-surface-container-highest/80 max-w-sm leading-relaxed">
+            <p className="text-xs sm:text-sm text-surface-container-highest/80 max-w-sm leading-relaxed">
               Academia de natación formativa integral enfocada en excelencia técnica, seguridad acuática y formación de carácter con principios y virtudes de vida para toda la familia.
             </p>
 
@@ -49,46 +49,46 @@ export const Footer: React.FC = () => {
           {/* Programas por edad */}
           <div className="lg:col-span-3 flex flex-col gap-3">
             <h3 className="font-bold text-sm text-sun-amber mb-1">Programas por edad</h3>
-            <ul className="flex flex-col gap-3">
-              <li className="flex items-center justify-between gap-3 text-sm py-1.5 border-b border-white/10">
+            <ul className="flex flex-col gap-2.5 sm:gap-3">
+              <li className="flex items-center justify-between gap-3 text-xs sm:text-sm py-1.5 border-b border-white/10">
                 <div>
                   <p className="font-medium text-surface-bright">
                     Mekaddesh <span className="text-xs text-sun-amber font-normal">• Foca</span>
                   </p>
-                  <p className="text-xs text-surface-container-highest/70">Bebés y estimulación</p>
+                  <p className="text-[11px] sm:text-xs text-surface-container-highest/70">Bebés y estimulación</p>
                 </div>
                 <span className="text-xs font-semibold text-secondary-container bg-surface-container-lowest/10 px-2.5 py-1 rounded whitespace-nowrap shrink-0">
                   1 – 3 años
                 </span>
               </li>
-              <li className="flex items-center justify-between gap-3 text-sm py-1.5 border-b border-white/10">
+              <li className="flex items-center justify-between gap-3 text-xs sm:text-sm py-1.5 border-b border-white/10">
                 <div>
                   <p className="font-medium text-surface-bright">
                     Hidékel <span className="text-xs text-sun-amber font-normal">• Delfín</span>
                   </p>
-                  <p className="text-xs text-surface-container-highest/70">Iniciación y fundamentos</p>
+                  <p className="text-[11px] sm:text-xs text-surface-container-highest/70">Iniciación y fundamentos</p>
                 </div>
                 <span className="text-xs font-semibold text-secondary-container bg-surface-container-lowest/10 px-2.5 py-1 rounded whitespace-nowrap shrink-0">
                   4 – 7 años
                 </span>
               </li>
-              <li className="flex items-center justify-between gap-3 text-sm py-1.5 border-b border-white/10">
+              <li className="flex items-center justify-between gap-3 text-xs sm:text-sm py-1.5 border-b border-white/10">
                 <div>
                   <p className="font-medium text-surface-bright">
                     Maranatha <span className="text-xs text-sun-amber font-normal">• Tiburón</span>
                   </p>
-                  <p className="text-xs text-surface-container-highest/70">Desarrollo y estilos</p>
+                  <p className="text-[11px] sm:text-xs text-surface-container-highest/70">Desarrollo y estilos</p>
                 </div>
                 <span className="text-xs font-semibold text-secondary-container bg-surface-container-lowest/10 px-2.5 py-1 rounded whitespace-nowrap shrink-0">
                   8 – 13 años
                 </span>
               </li>
-              <li className="flex items-center justify-between gap-3 text-sm py-1.5">
+              <li className="flex items-center justify-between gap-3 text-xs sm:text-sm py-1.5">
                 <div>
                   <p className="font-medium text-surface-bright">
                     Ebenezer <span className="text-xs text-sun-amber font-normal">• Pez vela</span>
                   </p>
-                  <p className="text-xs text-surface-container-highest/70">Avanzado y adultos</p>
+                  <p className="text-[11px] sm:text-xs text-surface-container-highest/70">Avanzado y adultos</p>
                 </div>
                 <span className="text-xs font-semibold text-secondary-container bg-surface-container-lowest/10 px-2.5 py-1 rounded whitespace-nowrap shrink-0">
                   14+ y adultos
@@ -167,9 +167,9 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-surface-container-highest/60">
+        <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-surface-container-highest/60 text-center sm:text-left">
           <p>© {currentYear} Boga Swim Academy. Todos los derechos reservados. Excelencia en natación con propósito.</p>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 justify-center">
             <a className="hover:text-surface-container-lowest transition-colors" href="#">
               Términos de servicio
             </a>

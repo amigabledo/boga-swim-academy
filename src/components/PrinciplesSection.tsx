@@ -119,9 +119,7 @@ export const PrinciplesSection: React.FC = () => {
   const activeMonthPrinciple = useMemo(() => {
     const found = PRINCIPLES_DATA.find((p) => p.calendarMonthIndex === currentCalendarMonth);
     if (found) return found;
-    // Si estamos en diciembre (mes 11), cerramos con el último principio (noviembre)
     if (currentCalendarMonth > 10) return PRINCIPLES_DATA[9];
-    // Si estamos en enero (mes 0), preparamos el ciclo con el primer principio (febrero)
     return PRINCIPLES_DATA[0];
   }, [currentCalendarMonth]);
 
@@ -130,24 +128,24 @@ export const PrinciplesSection: React.FC = () => {
   const selectedPrinciple = PRINCIPLES_DATA.find((p) => p.id === selectedId) || activeMonthPrinciple;
 
   return (
-    <section className="w-full py-20 lg:py-24 bg-primary text-surface-bright" id="valores">
-      <div className="w-full px-6 lg:px-12 max-w-7xl mx-auto">
+    <section className="w-full py-16 sm:py-20 lg:py-24 bg-primary text-surface-bright" id="valores">
+      <div className="w-full px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
         {/* Encabezado */}
-        <div className="max-w-3xl mb-10">
+        <div className="max-w-3xl mb-8 sm:mb-10">
           <span className="text-xs font-bold text-sun-amber tracking-normal block mb-1">Formación de carácter</span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-surface-bright tracking-tight mb-2">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-surface-bright tracking-tight mb-2">
             10 principios bíblicos,
             <br />
             uno para cada mes del año escolar
           </h2>
-          <p className="text-base text-surface-container-highest/85 leading-relaxed font-normal">
+          <p className="text-xs sm:text-sm lg:text-base text-surface-container-highest/85 leading-relaxed font-normal">
             La formación en Boga Swim Academy trasciende la técnica del estilo.
             <br className="hidden sm:inline" /> En cada clase sembramos principios que acompañan a nuestros nadadores para toda la vida.
           </p>
         </div>
 
-        {/* Barra horizontal interactiva de navegación de principios */}
-        <div className="flex flex-nowrap overflow-x-auto items-center gap-2 mb-10 pb-2">
+        {/* Barra horizontal interactiva optimizada para scroll táctil */}
+        <div className="flex flex-nowrap overflow-x-auto items-center gap-2 mb-8 sm:mb-10 pb-2 -mx-4 px-4 sm:mx-0">
           {PRINCIPLES_DATA.map((item) => {
             const isSelected = selectedPrinciple.id === item.id;
             const isActualCurrentMonth = item.calendarMonthIndex === currentCalendarMonth;
@@ -173,11 +171,11 @@ export const PrinciplesSection: React.FC = () => {
           })}
         </div>
 
-        {/* Tarjeta destacada: contenido del principio seleccionado */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-primary-container/80 border border-white/10 backdrop-blur-md p-6 sm:p-10 rounded-3xl">
+        {/* Tarjeta destacada con grid adaptativa móvil */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center bg-primary-container/80 border border-white/10 backdrop-blur-md p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl">
           <div className="lg:col-span-8 flex flex-col gap-3">
             <div className="flex items-center gap-2 text-sun-amber">
-              <span className="material-symbols-outlined text-[22px]">verified</span>
+              <span className="material-symbols-outlined text-[20px] sm:text-[22px]">verified</span>
               <span className="text-xs font-bold">
                 {selectedPrinciple.calendarMonthIndex === currentCalendarMonth
                   ? `Principio activo de ${selectedPrinciple.month}`
@@ -185,18 +183,18 @@ export const PrinciplesSection: React.FC = () => {
               </span>
             </div>
 
-            <h3 className="text-3xl font-bold text-surface-bright">{selectedPrinciple.name}</h3>
+            <h3 className="text-2xl sm:text-3xl font-bold text-surface-bright">{selectedPrinciple.name}</h3>
 
-            <p className="font-semibold text-base text-secondary-container">
+            <p className="font-semibold text-sm sm:text-base text-secondary-container">
               {selectedPrinciple.subtitle}
             </p>
 
-            <p className="text-sm sm:text-base text-surface-container-highest/90 leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm lg:text-base text-surface-container-highest/90 leading-relaxed font-normal">
               {selectedPrinciple.desc}
             </p>
 
-            <div className="bg-primary/90 border border-white/5 p-4 rounded-2xl flex items-start gap-3 mt-2">
-              <span className="material-symbols-outlined text-sun-amber shrink-0 mt-0.5 text-[20px]">
+            <div className="bg-primary/90 border border-white/5 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl flex items-start gap-3 mt-2">
+              <span className="material-symbols-outlined text-sun-amber shrink-0 mt-0.5 text-[18px] sm:text-[20px]">
                 water_drop
               </span>
               <div className="flex flex-col">
@@ -209,23 +207,23 @@ export const PrinciplesSection: React.FC = () => {
           </div>
 
           {/* Columna lateral: lista mensual del ciclo dinámico */}
-          <div className="lg:col-span-4 bg-primary-container/90 border border-white/10 p-5 rounded-2xl flex flex-col gap-2">
+          <div className="lg:col-span-4 bg-primary-container/90 border border-white/10 p-4 sm:p-5 rounded-xl sm:rounded-2xl flex flex-col gap-2">
             <div className="text-xs font-bold text-surface-bright flex items-center justify-between pb-1 border-b border-white/10">
               <span>Ciclo de valores {currentYear}</span>
               <span className="material-symbols-outlined text-[18px] text-sun-amber">sync</span>
             </div>
 
-            <div className="flex flex-col gap-1.5 text-xs text-surface-container-highest/80 pt-2">
+            <div className="flex flex-col gap-1 text-xs text-surface-container-highest/80 pt-1.5 max-h-[320px] overflow-y-auto sm:max-h-none">
               {PRINCIPLES_DATA.map((item) => {
                 let statusLabel = 'Próximo';
-                let rowClass = 'flex justify-between py-1 px-2.5 rounded text-surface-container-highest/50 cursor-pointer hover:bg-white/5';
+                let rowClass = 'flex justify-between py-1 px-2 rounded text-surface-container-highest/50 cursor-pointer hover:bg-white/5 transition-colors';
 
                 if (item.calendarMonthIndex < currentCalendarMonth) {
                   statusLabel = 'Completado';
-                  rowClass = 'flex justify-between py-1 bg-primary/40 px-2.5 rounded text-surface-container-highest/80 cursor-pointer hover:bg-primary/60';
+                  rowClass = 'flex justify-between py-1 bg-primary/40 px-2 rounded text-surface-container-highest/80 cursor-pointer hover:bg-primary/60 transition-colors';
                 } else if (item.calendarMonthIndex === currentCalendarMonth) {
                   statusLabel = 'En curso';
-                  rowClass = 'flex justify-between py-1 bg-sun-amber/20 px-2.5 rounded font-bold text-sun-amber cursor-pointer';
+                  rowClass = 'flex justify-between py-1 bg-sun-amber/20 px-2 rounded font-bold text-sun-amber cursor-pointer';
                 }
 
                 if (selectedPrinciple.id === item.id && item.calendarMonthIndex !== currentCalendarMonth) {

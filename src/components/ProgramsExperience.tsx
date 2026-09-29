@@ -37,7 +37,7 @@ const programs: ProgramDetail[] = [
     ],
     image: '/assets/gallery/baby-coach-shoulder.jpg',
     imageAlt: 'Bebé con coach en Boga Swim Academy',
-    tagLeft: 'Estimulación acuática temprana',
+    tagLeft: 'Estimulación temprana',
     tagRight: '100% personalizada',
     whatsappMessage: 'Hola, deseo consultar cupo en el programa Mekaddesh (1 a 3 años)',
   },
@@ -111,26 +111,26 @@ export const ProgramsExperience: React.FC = () => {
   const current = programs.find((p) => p.id === activeProgram) || programs[0];
 
   return (
-    <section className="w-full py-20 lg:py-24 bg-surface-container-low/40" id="programas">
-      <div className="w-full px-6 lg:px-12 max-w-7xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-10">
+    <section className="w-full py-16 sm:py-20 lg:py-24 bg-surface-container-low/40" id="programas">
+      <div className="w-full px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <span className="text-xs font-bold text-secondary tracking-normal block mb-1">Trayectoria formativa</span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight mb-2">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-primary tracking-tight mb-2">
             <span>Programas diseñados para</span>
             <br />
             <span>cada etapa de crecimiento</span>
           </h2>
-          <p className="text-sm sm:text-base text-on-surface-variant">
+          <p className="text-xs sm:text-sm lg:text-base text-on-surface-variant">
             Una ruta progresiva que acompaña al estudiante desde sus primeros juegos en el agua hasta el dominio técnico integral de los cuatro estilos olímpicos.
           </p>
         </div>
 
-        {/* Controles segmentados tipo pestaña */}
-        <div className="flex items-center justify-center mb-10 overflow-x-auto pb-2">
-          <div className="inline-flex p-1.5 bg-surface-container-high rounded-full shadow-inner gap-1">
+        {/* Controles segmentados tipo pestaña optimizados para deslizamiento táctil en móviles */}
+        <div className="flex items-center justify-start sm:justify-center mb-8 sm:mb-10 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0">
+          <div className="inline-flex p-1.5 bg-surface-container-high rounded-full shadow-inner gap-1 shrink-0">
             <button
               onClick={() => setActiveProgram('mekaddesh')}
-              className={`px-4 py-2 rounded-full font-semibold text-xs sm:text-sm transition-all duration-200 ${
+              className={`px-3.5 sm:px-4 py-2 rounded-full font-semibold text-xs sm:text-sm transition-all duration-200 shrink-0 whitespace-nowrap ${
                 activeProgram === 'mekaddesh'
                   ? 'bg-surface-container-lowest text-primary shadow-sm'
                   : 'text-on-surface-variant hover:text-primary'
@@ -142,47 +142,47 @@ export const ProgramsExperience: React.FC = () => {
                 </svg>
                 <span>Mekaddesh</span>
               </span>{' '}
-              <span className="text-xs text-secondary font-normal block sm:inline sm:ml-1">(1 - 3 años • Foca)</span>
+              <span className="text-xs text-secondary font-normal ml-1">(1 - 3 años)</span>
             </button>
 
             <button
               onClick={() => setActiveProgram('hidekel')}
-              className={`px-4 py-2 rounded-full font-semibold text-xs sm:text-sm transition-all duration-200 ${
+              className={`px-3.5 sm:px-4 py-2 rounded-full font-semibold text-xs sm:text-sm transition-all duration-200 shrink-0 whitespace-nowrap ${
                 activeProgram === 'hidekel'
                   ? 'bg-surface-container-lowest text-primary shadow-sm'
                   : 'text-on-surface-variant hover:text-primary'
               }`}
             >
-              🐬 Hidékel <span className="text-xs text-on-surface-variant font-normal block sm:inline sm:ml-1">(4 - 7 años • Delfín)</span>
+              🐬 Hidékel <span className="text-xs text-on-surface-variant font-normal ml-1">(4 - 7 años)</span>
             </button>
 
             <button
               onClick={() => setActiveProgram('maranatha')}
-              className={`px-4 py-2 rounded-full font-semibold text-xs sm:text-sm transition-all duration-200 ${
+              className={`px-3.5 sm:px-4 py-2 rounded-full font-semibold text-xs sm:text-sm transition-all duration-200 shrink-0 whitespace-nowrap ${
                 activeProgram === 'maranatha'
                   ? 'bg-surface-container-lowest text-primary shadow-sm'
                   : 'text-on-surface-variant hover:text-primary'
               }`}
             >
-              🦈 Maranatha <span className="text-xs text-on-surface-variant font-normal block sm:inline sm:ml-1">(8 - 13 años • Tiburón)</span>
+              🦈 Maranatha <span className="text-xs text-on-surface-variant font-normal ml-1">(8 - 13 años)</span>
             </button>
 
             <button
               onClick={() => setActiveProgram('ebenezer')}
-              className={`px-4 py-2 rounded-full font-semibold text-xs sm:text-sm transition-all duration-200 ${
+              className={`px-3.5 sm:px-4 py-2 rounded-full font-semibold text-xs sm:text-sm transition-all duration-200 shrink-0 whitespace-nowrap ${
                 activeProgram === 'ebenezer'
                   ? 'bg-surface-container-lowest text-primary shadow-sm'
                   : 'text-on-surface-variant hover:text-primary'
               }`}
             >
-              🐟 Ebenezer <span className="text-xs text-on-surface-variant font-normal block sm:inline sm:ml-1">(14+ y adultos • Pez vela)</span>
+              🐟 Ebenezer <span className="text-xs text-on-surface-variant font-normal ml-1">(14+ y adultos)</span>
             </button>
           </div>
         </div>
 
         {/* Panel de contenido activo */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-surface-container-lowest p-6 sm:p-10 rounded-3xl border border-slate-100 shadow-sm transition-all duration-300">
-          <div className="lg:col-span-7 flex flex-col gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center bg-surface-container-lowest p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-sm transition-all duration-300">
+          <div className="lg:col-span-7 flex flex-col gap-3 sm:gap-4 order-2 lg:order-1">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="bg-secondary-fixed text-on-secondary-fixed text-xs font-semibold px-3 py-1 rounded-full">
                 {current.badge}
@@ -204,26 +204,26 @@ export const ProgramsExperience: React.FC = () => {
               </span>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl font-bold text-primary">{current.title}</h3>
-            <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
+            <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-primary">{current.title}</h3>
+            <p className="text-xs sm:text-sm lg:text-base text-on-surface-variant leading-relaxed">
               {current.description}
             </p>
 
-            <div className="bg-surface-container-low border border-slate-200/50 p-5 rounded-2xl flex flex-col gap-2 my-1">
+            <div className="bg-surface-container-low border border-slate-200/50 p-4 sm:p-5 rounded-xl sm:rounded-2xl flex flex-col gap-2 my-1">
               <h4 className="text-xs font-bold text-primary">Objetivos formativos y destrezas:</h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-on-surface-variant">
                 {current.skills.map((skill, idx) => (
                   <div key={idx} className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+                    <span className="material-symbols-outlined text-[17px] text-secondary shrink-0">check_circle</span>
                     <span>{skill}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="flex items-center gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               <a
-                className="inline-flex items-center gap-2 bg-sun-amber hover:bg-tertiary-fixed-dim text-tertiary font-bold text-sm px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all"
+                className="inline-flex items-center justify-center gap-2 bg-sun-amber hover:bg-tertiary-fixed-dim text-tertiary font-bold text-sm px-5 py-3 rounded-full shadow-sm hover:shadow transition-all text-center"
                 href={`https://wa.me/18496791032?text=${encodeURIComponent(current.whatsappMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -231,11 +231,11 @@ export const ProgramsExperience: React.FC = () => {
                 <span>Consultar cupo en {current.title}</span>
                 <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
               </a>
-              <span className="text-xs text-on-surface-variant hidden sm:inline">Piscina y ambiente seguro</span>
+              <span className="text-xs text-on-surface-variant text-center sm:text-left">Piscina y ambiente seguro</span>
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative">
+          <div className="lg:col-span-5 relative order-1 lg:order-2">
             <div className="relative w-full aspect-[4/3] sm:aspect-square rounded-2xl overflow-hidden shadow-md border border-slate-100 group">
               <img
                 alt={current.imageAlt}
@@ -243,7 +243,7 @@ export const ProgramsExperience: React.FC = () => {
                 src={current.image}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+              <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4 flex flex-wrap items-center justify-between gap-2">
                 <span className="bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-bold text-primary shadow-sm">
                   {current.tagLeft}
                 </span>

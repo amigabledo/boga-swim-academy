@@ -2,12 +2,12 @@ import React from 'react';
 
 export const EditorialGallery: React.FC = () => {
   return (
-    <section className="w-full py-20 lg:py-24 bg-surface" id="galeria">
-      <div className="w-full px-6 lg:px-12 max-w-7xl mx-auto">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+    <section className="w-full py-16 sm:py-20 lg:py-24 bg-surface" id="galeria">
+      <div className="w-full px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-12 gap-3 sm:gap-4">
           <div>
             <span className="text-xs font-bold text-secondary tracking-normal block mb-1">Registro fotográfico real</span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-primary tracking-tight">
               La experiencia viva de Boga en imágenes
             </h2>
           </div>
@@ -16,9 +16,9 @@ export const EditorialGallery: React.FC = () => {
           </p>
         </div>
 
-        {/* Mosaico bento de imágenes auténticas */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="relative aspect-square sm:aspect-[3/4] rounded-2xl overflow-hidden shadow-sm border border-slate-100 group transition-all duration-500 hover:shadow-lg hover:scale-[1.02]">
+        {/* Mosaico bento de imágenes auténticas adaptativo para móviles */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          <div className="relative aspect-square sm:aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden shadow-sm border border-slate-100 group transition-all duration-300 hover:shadow-md">
             <img
               alt="Niña feliz con patitos de goma en Boga"
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -27,7 +27,7 @@ export const EditorialGallery: React.FC = () => {
             <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
           </div>
 
-          <div className="relative aspect-square sm:aspect-[3/4] rounded-2xl overflow-hidden shadow-sm border border-slate-100 group transition-all duration-500 hover:shadow-lg hover:scale-[1.02]">
+          <div className="relative aspect-square sm:aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden shadow-sm border border-slate-100 group transition-all duration-300 hover:shadow-md">
             <img
               alt="Alumna nadadora sonriendo con gafas de natación"
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -36,7 +36,7 @@ export const EditorialGallery: React.FC = () => {
             <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
           </div>
 
-          <div className="relative aspect-square sm:aspect-[3/4] rounded-2xl overflow-hidden shadow-sm border border-slate-100 group transition-all duration-500 hover:shadow-lg hover:scale-[1.02]">
+          <div className="relative aspect-square sm:aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden shadow-sm border border-slate-100 group transition-all duration-300 hover:shadow-md">
             <img
               alt="Flotación serena en el agua en Boga"
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -45,7 +45,7 @@ export const EditorialGallery: React.FC = () => {
             <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
           </div>
 
-          <div className="relative aspect-square sm:aspect-[3/4] rounded-2xl overflow-hidden shadow-sm border border-slate-100 group transition-all duration-500 hover:shadow-lg hover:scale-[1.02]">
+          <div className="relative aspect-square sm:aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden shadow-sm border border-slate-100 group transition-all duration-300 hover:shadow-md">
             <img
               alt="Nadador descansando en el borde de la piscina"
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -54,26 +54,26 @@ export const EditorialGallery: React.FC = () => {
             <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
           </div>
 
-          <div className="relative col-span-2 aspect-[16/9] rounded-2xl overflow-hidden shadow-sm border border-slate-100 group transition-all duration-500 hover:shadow-lg">
+          <div className="relative col-span-2 aspect-[16/9] rounded-xl sm:rounded-2xl overflow-hidden shadow-sm border border-slate-100 group transition-all duration-300 hover:shadow-md">
             <img
               alt="Círculo de coaching con alumnos sentados al borde"
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
               src="/assets/gallery/coach-students-circle.jpg"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
-            <span className="absolute bottom-3 left-4 text-xs font-semibold text-surface-bright">
+            <span className="absolute bottom-2.5 sm:bottom-3 left-3 sm:left-4 text-xs font-semibold text-surface-bright">
               Instrucción atenta y escucha activa
             </span>
           </div>
 
-          <div className="relative col-span-2 aspect-[16/9] rounded-2xl overflow-hidden shadow-sm border border-slate-100 group transition-all duration-500 hover:shadow-lg">
+          <div className="relative col-span-2 aspect-[16/9] rounded-xl sm:rounded-2xl overflow-hidden shadow-sm border border-slate-100 group transition-all duration-300 hover:shadow-md">
             <img
               alt="Momento de devocional y oración con los alumnos"
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
               src="/assets/gallery/coach-circle-prayer.jpg"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
-            <span className="absolute bottom-3 left-4 text-xs font-semibold text-surface-bright">
+            <span className="absolute bottom-2.5 sm:bottom-3 left-3 sm:left-4 text-xs font-semibold text-surface-bright">
               Fe y valores antes de entrar a la piscina
             </span>
           </div>
