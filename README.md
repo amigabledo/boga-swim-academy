@@ -97,6 +97,10 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Eliminación de `unsafe-inline` en `script-src` dentro de `_headers`, alcanzando la máxima calificación en Mozilla HTTP Observatory sin scripts inseguros.
   * Carga asíncrona de tipografías de Google Fonts mediante `rel="preload"` y `media="print" onload="this.media='all'"`, eliminando más de 6,800 ms de bloqueo de renderizado inicial.
   * Optimización y compresión progresiva de todas las imágenes locales (ahorro de más de 2.2 MB de peso de red), incorporando `loading="lazy"`, `decoding="async"` y dimensiones explícitas `width` y `height` en todas las imágenes secundarias, y priorización `fetchpriority="high"` en la imagen de portada (LCP).
+* **Pantalla de carga (preloader) con spinner y protección contra ligaduras de texto no estilizadas (FOUT):**
+  * Implementación de preloader inicial institucional con logotipo de Boga Swim Academy, halo pulsante y anillo giratorio en colores náuticos oficiales (`#124285`, `#00AEEF`, `#FBB034`).
+  * Protección total contra visualización de texto crudo en iconos (`verified_user`, `groups`, etc.) mediante ocultamiento inteligente hasta que `document.fonts.ready` confirma la disponibilidad de los glifos vectoriales.
+  * Transición de salida suave con desvanecimiento de opacidad (`0.4s`) que revela la interfaz totalmente renderizada y sin saltos de diseño.
 
 ---
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Storytelling } from './components/Storytelling';
@@ -14,6 +14,32 @@ import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
 
 export const App: React.FC = () => {
+  useEffect(() => {
+    const dismissPreloader = () => {
+      document.documentElement.classList.add('fonts-loaded');
+      const preloader = document.getElementById('boga-preloader');
+      if (preloader) {
+        preloader.classList.add('preloader-hidden');
+        setTimeout(() => {
+          if (preloader.parentNode) {
+            preloader.parentNode.removeChild(preloader);
+          }
+        }, 500);
+      }
+    };
+
+    if ('fonts' in document) {
+      Promise.race([
+        document.fonts.ready,
+        new Promise((resolve) => setTimeout(resolve, 800))
+      ]).then(() => {
+        setTimeout(dismissPreloader, 250);
+      });
+    } else {
+      setTimeout(dismissPreloader, 350);
+    }
+  }, []);
+
   return (
     <div className="bg-surface font-sans text-on-surface antialiased min-h-screen flex flex-col selection:bg-secondary-fixed selection:text-on-secondary-fixed">
       {/* Barra de navegación superior fija */}

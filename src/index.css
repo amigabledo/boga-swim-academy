@@ -15,6 +15,37 @@
   }
 }
 
+/* Reglas tipográficas para iconos de Material Symbols y prevención de FOUT */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-display: block;
+}
+
+/* Ocultar iconos hasta que la fuente esté lista para evitar ligaduras de texto crudas */
+html:not(.fonts-loaded) .material-symbols-outlined {
+  visibility: hidden;
+}
+
+/* Transición suave para el preloader */
+.preloader-hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 /* Efectos de agua sutiles y texturas orgánicas */
 .water-gradient-dark {
   background: radial-gradient(120% 120% at 50% 10%, #1e293b 0%, #0f172a 50%, #020617 100%);
