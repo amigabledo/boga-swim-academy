@@ -46,7 +46,8 @@ const PRINCIPLES_DATA: PrincipleItem[] = [
     id: 3,
     monthNumber: 4,
     calendarMonthIndex: 4, // Mayo
-    month: 'Paz',
+    month: 'Mayo',
+    name: 'Paz',
     subtitle: 'Concepto: Serenidad y quietud interior',
     desc: 'La paz de Dios sobrepasa todo entendimiento y nos mantiene firmes y serenos frente a situaciones de cansancio o fatiga.',
     practice: 'Respiración rítmica calmada y dominio del estrés en series intensas o ejercicios de inmersión prolongada.',
@@ -55,7 +56,8 @@ const PRINCIPLES_DATA: PrincipleItem[] = [
     id: 4,
     monthNumber: 5,
     calendarMonthIndex: 5, // Junio
-    month: 'Obediencia',
+    month: 'Junio',
+    name: 'Obediencia',
     subtitle: 'Concepto: Respeto voluntario a la autoridad',
     desc: 'Acatar las instrucciones oportunas nos protege, garantiza la seguridad acuática colectiva y nos ayuda a alcanzar la meta.',
     practice: 'Atención total a las indicaciones técnicas y de seguridad del entrenador sin adelantarse ni tomar atajos.',
@@ -64,7 +66,8 @@ const PRINCIPLES_DATA: PrincipleItem[] = [
     id: 5,
     monthNumber: 6,
     calendarMonthIndex: 6, // Julio
-    month: 'Gratitud',
+    month: 'Julio',
+    name: 'Gratitud',
     subtitle: 'Concepto: Reconocimiento continuo de las bendiciones',
     desc: 'Un corazón agradecido transforma cada entrenamiento y desafío en una oportunidad para madurar y crecer con humildad.',
     practice: 'Agradecer a Dios y a los padres al finalizar cada sesión en la piscina, valorando el esfuerzo familiar.',
@@ -73,7 +76,8 @@ const PRINCIPLES_DATA: PrincipleItem[] = [
     id: 6,
     monthNumber: 7,
     calendarMonthIndex: 7, // Agosto
-    month: 'Excelencia y esfuerzo',
+    month: 'Agosto',
+    name: 'Excelencia y esfuerzo',
     subtitle: 'Concepto: Dar lo mejor para la gloria de Dios',
     desc: 'Hacer todo con esmero y disciplina, sin conformismo, buscando dar el 100% de la capacidad que Dios nos entregó.',
     practice: 'Completar cada serie y brazada con técnica prolija hasta tocar firmemente la pared de llegada.',

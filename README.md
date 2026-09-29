@@ -81,8 +81,8 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Actualización de la fotografía principal del encabezado con la imagen auténtica del círculo de oración comunitaria en el agua (`hero-prayer-circle.jpg`), corrigiendo el encuadre en móviles (`aspect-[4/5]`, `object-[center_6%]`) para garantizar que ninguna persona ni detalle quede cortado.
   * Corrección del espaciado vertical excesivo en las tarjetas de metodología (cubos de métricas y seguridad).
   * Desduplicación total de fotografías en todo el sitio: sustitución de imágenes repetidas en filosofía (`Storytelling.tsx`) y galería (`EditorialGallery.tsx`) por fotografías auténticas de alta resolución (`girls-praying-boga.jpg`, `coach-baby-learning.jpg`, `kids-row-prayer.jpg`, `girl-pink-cap-edge.jpg`).
-  * Remoción del botón flotante de WhatsApp para una experiencia de navegación limpia y sin superposiciones en pantallas móviles, manteniendo los puntos de contacto oficiales directos en la barra superior, botones de programas, pie de página y banner final.
-  * Optimización integral de la experiencia visual para dispositivos móviles y tabletas: espaciados laterales adaptativos (`px-4 sm:px-6 lg:px-12`), pestañas con desplazamiento horizontal suave, botones táctiles y columnas colapsables.
+  * Corrección de nombres de principios bíblicos mensuales 4 a 7 (`Mayo: Paz`, `Junio: Obediencia`, `Julio: Gratitud`, `Agosto: Excelencia y esfuerzo`) en `PrinciplesSection.tsx` para su correcta visualización en botones y tabla anual.
+  * Restauración de la altura completa de las fotografías de filosofía (`Storytelling.tsx`), garantizando que abarquen toda la altura vertical de la sección alineadas con las tarjetas de misión, visión y pilares.
 
 ---
 
