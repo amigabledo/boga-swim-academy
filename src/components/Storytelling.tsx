@@ -15,7 +15,7 @@ export const Storytelling: React.FC = () => {
               <span>Enseñamos a avanzar.</span>
             </h2>
             <p className="text-sm sm:text-base lg:text-lg text-on-surface-variant leading-relaxed font-normal">
-              El nombre de nuestra academia proviene del pasaje de <strong>Lucas 5:4</strong>: <em>«Boga mar adentro»</em>. Bogar significa remar hacia lo profundo, tener la valentía de creer cuando aún no se ven los resultados y poner toda la confianza en Aquel que nos sostiene.
+              El nombre de nuestra academia proviene del pasaje de <strong>Lucas 5:4</strong>: <em>«Boga mar adentro»</em>. Bogar significa avanzar hacia lo profundo, tener la valentía de creer cuando aún no se ven los resultados y poner toda la confianza en Aquel que nos sostiene.
             </p>
           </div>
         </ScrollReveal>

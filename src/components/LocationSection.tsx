@@ -6,7 +6,7 @@ export const LocationSection: React.FC = () => {
     'https://www.google.com/maps/search/?api=1&query=' +
     encodeURIComponent('Calle 10 de Arroyo Bonito de Manoguayabo #16, Santo Domingo Oeste, República Dominicana');
   const whatsappUrl =
-    'https://wa.me/18496791032?text=' +
+    'https://wa.me/18498791012?text=' +
     encodeURIComponent('Hola, deseo consultar disponibilidad y horarios en Boga Swim Academy');
 
   return (
@@ -46,14 +46,18 @@ export const LocationSection: React.FC = () => {
                     <span className="material-symbols-outlined text-secondary-container text-[18px] sm:text-[20px] shrink-0">calendar_today</span>
                     <span>Febrero a noviembre (43 semanas)</span>
                   </div>
-                  <div className="flex items-center gap-2.5 text-xs sm:text-sm">
-                    <span className="material-symbols-outlined text-secondary-container text-[18px] sm:text-[20px] shrink-0">schedule</span>
-                    <span>1 hora semanal por sesión</span>
+                  <div className="flex items-start gap-2.5 text-xs sm:text-sm">
+                    <span className="material-symbols-outlined text-secondary-container text-[18px] sm:text-[20px] shrink-0 mt-0.5">schedule</span>
+                    <div className="flex flex-col">
+                      <span className="font-semibold text-surface-bright">Horario de clases:</span>
+                      <span>Sábados: 8:30 am – 2:00 pm</span>
+                      <span>Miércoles: 4:30 pm – 7:00 pm</span>
+                    </div>
                   </div>
                   <div className="flex items-center gap-2.5 text-xs sm:text-sm">
                     <span className="material-symbols-outlined text-aquatic-emerald text-[18px] sm:text-[20px] shrink-0">chat</span>
                     <span>
-                      Atención directa por WhatsApp: <strong>849-679-1032</strong>
+                      Atención directa por WhatsApp: <strong>849-879-1012</strong>
                     </span>
                   </div>
                 </div>

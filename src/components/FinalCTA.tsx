@@ -3,7 +3,7 @@ import { ScrollReveal } from './ScrollReveal';
 
 export const FinalCTA: React.FC = () => {
   const whatsappUrl =
-    'https://wa.me/18496791032?text=' +
+    'https://wa.me/18498791012?text=' +
     encodeURIComponent('Hola, deseo solicitar información e inscribirme en Boga Swim Academy');
 
   return (
@@ -46,10 +46,10 @@ export const FinalCTA: React.FC = () => {
 
             <a
               className="inline-flex items-center justify-center gap-2 bg-surface-container-lowest/20 hover:bg-surface-container-lowest/30 text-surface-bright font-semibold text-sm sm:text-base px-6 py-3.5 rounded-full transition-all border border-white/20 text-center"
-              href="tel:+18496791032"
+              href="tel:+18498791012"
             >
               <span className="material-symbols-outlined text-[18px] sm:text-[20px]">call</span>
-              <span>Llamar al 849-679-1032</span>
+              <span>Llamar al 849-879-1012</span>
             </a>
           </div>
 

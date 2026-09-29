@@ -2,7 +2,7 @@ import React from 'react';
 
 export const Hero: React.FC = () => {
   const whatsappUrl =
-    'https://wa.me/18496791032?text=' +
+    'https://wa.me/18498791012?text=' +
     encodeURIComponent('Hola, deseo solicitar información e inscribirme en Boga Swim Academy');
 
   return (
@@ -47,11 +47,11 @@ export const Hero: React.FC = () => {
               </a>
 
               <a
-                href="tel:+18496791032"
+                href="tel:+18498791012"
                 className="inline-flex items-center justify-center gap-2 bg-surface-container-lowest hover:bg-surface-container-low text-primary font-semibold text-sm px-5 py-3.5 rounded-full border border-slate-200/80 shadow-sm transition-all duration-200 text-center"
               >
                 <span className="material-symbols-outlined text-[20px] text-secondary">call</span>
-                <span>Llamar al 849-679-1032</span>
+                <span>Llamar al 849-879-1012</span>
               </a>
             </div>
 

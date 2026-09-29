@@ -75,7 +75,7 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Selector interactivo de programas formativos por etapas de edad con fotografías reales y metas pedagógicas.
   * Módulo dinámico del ciclo mensual de principios bíblicos: sincronización automática con la fecha corriente (`new Date()`), destacando en tiempo real el mes activo, estados completados y próximos, con navegación interactiva.
   * Mosaico bento auténtico de registro fotográfico real y sección de distinciones de mérito (Honor Fares y Honor Josué).
-  * Enlaces directos a WhatsApp oficial de admisiones (`849-679-1032`) y geolocalización en Google Maps.
+  * Enlaces directos a WhatsApp oficial de admisiones (`849-879-1012`) y geolocalización en Google Maps.
   * Cumplimiento estricto del estándar de redacción en tipo oración (sentence case).
 * **Ajustes de precisión visual y experiencia móvil:**
   * Actualización de la fotografía principal del encabezado con la imagen auténtica del círculo de oración comunitaria en el agua (`hero-prayer-circle.jpg`), corrigiendo el encuadre en móviles (`aspect-[4/5]`, `object-[center_6%]`) para garantizar que ninguna persona ni detalle quede cortado.
@@ -83,8 +83,10 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Desduplicación total de fotografías en todo el sitio: sustitución de imágenes repetidas en filosofía (`Storytelling.tsx`) y galería (`EditorialGallery.tsx`) por fotografías auténticas de alta resolución (`girls-praying-boga.jpg`, `coach-baby-learning.jpg`, `kids-row-prayer.jpg`, `girl-pink-cap-edge.jpg`).
   * Restauración de la altura completa de las fotografías de filosofía (`Storytelling.tsx`), garantizando que abarquen toda la altura vertical de la sección alineadas con las tarjetas de misión, visión y pilares.
   * Armonización simétrica de los cuadros de metodología (`Methodology.tsx`): balance de proporciones, padding (`p-5`) y escala tipográfica entre las 4 métricas superiores y los 4 peldaños formativos inferiores, logrando una estética uniforme y equilibrada.
-  * Alineación y simetría de la cuadrícula de «Evolución metódica paso a paso» (`Methodology.tsx`): reestructuración del contenedor para que los 4 peldaños compartan exactamente el ancho y la alineación columnar con las 4 tarjetas de métricas superiores al 100% de zoom y en todos los dispositivos.
   * Implementación del sistema de animación progresiva al hacer scroll (`ScrollReveal.tsx`): revelado profesional y fluido de secciones, tarjetas y mosaicos con transiciones aceleradas por hardware (`cubic-bezier(0.16, 1, 0.3, 1)`) y efectos escalonados (stagger).
+  * Actualización del número oficial de WhatsApp y teléfono a `849-879-1012` en toda la plataforma.
+  * Actualización del horario oficial de clases: sábados de 8:30 am a 2:00 pm y miércoles de 4:30 pm a 7:00 pm.
+  * Refinamiento pedagógico de la definición de «Bogar» en filosofía (`Storytelling.tsx`), sustituyendo el término «remar» por la acción más amplia y formativa «avanzar hacia lo profundo».
 
 ---
 
@@ -115,5 +117,6 @@ El flujo definitivo de despliegue para este proyecto sigue el estándar establec
 ## Contacto y ubicación
 
 * **Dirección:** Calle 10 de Arroyo Bonito de Manoguayabo #16, Santo Domingo Oeste, República Dominicana.
-* **WhatsApp / teléfono:** 849-679-1032.
+* **Horario de clases:** sábados de 8:30 am a 2:00 pm y miércoles de 4:30 pm a 7:00 pm.
+* **WhatsApp / teléfono:** 849-879-1012.
 * **Instagram:** [@bogaswimacademy](https://instagram.com/bogaswimacademy).

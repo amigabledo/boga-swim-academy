@@ -230,7 +230,7 @@ export const ProgramsExperience: React.FC = () => {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
                 <a
                   className="inline-flex items-center justify-center gap-2 bg-sun-amber hover:bg-tertiary-fixed-dim text-tertiary font-bold text-sm px-5 py-3 rounded-full shadow-sm hover:shadow transition-all text-center"
-                  href={`https://wa.me/18496791032?text=${encodeURIComponent(current.whatsappMessage)}`}
+                  href={`https://wa.me/18498791012?text=${encodeURIComponent(current.whatsappMessage)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

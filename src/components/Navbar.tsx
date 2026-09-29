@@ -76,7 +76,7 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center gap-3 shrink-0">
           <a
             className="inline-flex items-center gap-2 bg-sun-amber hover:bg-tertiary-fixed-dim text-tertiary font-semibold text-sm px-5 py-2.5 rounded-full shadow-[0_4px_14px_rgba(245,158,11,0.25)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
-            href="https://wa.me/18496791032?text=Hola,%20deseo%20solicitar%20informaci%C3%B3n%20e%20inscribirme%20en%20Boga%20Swim%20Academy"
+            href="https://wa.me/18498791012?text=Hola,%20deseo%20solicitar%20informaci%C3%B3n%20e%20inscribirme%20en%20Boga%20Swim%20Academy"
             target="_blank"
             rel="noopener noreferrer"
           >

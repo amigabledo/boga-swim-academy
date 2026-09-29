@@ -36,7 +36,7 @@ export const Footer: React.FC = () => {
               </a>
               <a
                 className="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center text-surface-container-lowest hover:bg-secondary-container hover:text-on-secondary-container transition-all"
-                href="https://wa.me/18496791032"
+                href="https://wa.me/18498791012"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp de Boga Swim Academy"
@@ -141,15 +141,15 @@ export const Footer: React.FC = () => {
               </li>
               <li className="flex items-center gap-2.5 py-1.5 border-b border-white/10">
                 <span className="material-symbols-outlined text-[18px] text-aquatic-emerald shrink-0">call</span>
-                <a className="hover:text-surface-container-lowest transition-colors" href="tel:+18496791032">
-                  +1 (849) 679-1032
+                <a className="hover:text-surface-container-lowest transition-colors" href="tel:+18498791012">
+                  +1 (849) 879-1012
                 </a>
               </li>
               <li className="flex items-center gap-2.5 py-1.5 border-b border-white/10">
                 <span className="material-symbols-outlined text-[18px] text-aquatic-emerald shrink-0">chat</span>
                 <a
                   className="hover:text-surface-container-lowest transition-colors"
-                  href="https://wa.me/18496791032"
+                  href="https://wa.me/18498791012"
                   rel="noopener noreferrer"
                   target="_blank"
                 >
@@ -158,9 +158,10 @@ export const Footer: React.FC = () => {
               </li>
               <li className="flex items-start gap-2.5 py-1.5">
                 <span className="material-symbols-outlined text-[18px] text-secondary-container shrink-0 mt-0.5">schedule</span>
-                <div>
-                  <p className="font-medium text-surface-bright">Lunes a sábado:</p>
-                  <p className="text-xs text-surface-container-highest/70">7:00 AM – 6:00 PM</p>
+                <div className="flex flex-col gap-0.5">
+                  <p className="font-medium text-surface-bright">Horario de clases:</p>
+                  <p className="text-xs text-surface-container-highest/80">Sábados: 8:30 am – 2:00 pm</p>
+                  <p className="text-xs text-surface-container-highest/80">Miércoles: 4:30 pm – 7:00 pm</p>
                 </div>
               </li>
             </ul>
