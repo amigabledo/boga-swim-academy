@@ -29,9 +29,9 @@ export const EditorialGallery: React.FC = () => {
 
           <div className="relative aspect-square sm:aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden shadow-sm border border-slate-100 group transition-all duration-300 hover:shadow-md">
             <img
-              alt="Alumna nadadora sonriendo con gafas de natación"
+              alt="Alumna con gorro rosa sonriendo en el agua"
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-              src="/assets/gallery/swimmer-girl-goggles.jpg"
+              src="/assets/gallery/girl-pink-cap-edge.jpg"
             />
             <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
           </div>
@@ -68,9 +68,9 @@ export const EditorialGallery: React.FC = () => {
 
           <div className="relative col-span-2 aspect-[16/9] rounded-xl sm:rounded-2xl overflow-hidden shadow-sm border border-slate-100 group transition-all duration-300 hover:shadow-md">
             <img
-              alt="Momento de devocional y oración con los alumnos"
-              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-              src="/assets/gallery/coach-circle-prayer.jpg"
+              alt="Alumnos orando juntos en el borde de la piscina"
+              className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+              src="/assets/gallery/kids-row-prayer.jpg"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
             <span className="absolute bottom-2.5 sm:bottom-3 left-3 sm:left-4 text-xs font-semibold text-surface-bright">

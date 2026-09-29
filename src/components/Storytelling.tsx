@@ -19,29 +19,29 @@ export const Storytelling: React.FC = () => {
 
         {/* Cuadrícula dividida */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-          {/* Columna izquierda: mosaico visual doble adaptable en móviles */}
+          {/* Columna izquierda: mosaico visual doble adaptable en móviles sin fotos repetidas */}
           <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4 h-full">
-            <div className="relative rounded-2xl overflow-hidden shadow-sm border border-slate-100 min-h-[240px] sm:min-h-[300px] group">
+            <div className="relative rounded-2xl overflow-hidden shadow-sm border border-slate-100 aspect-[4/3] sm:aspect-[3/4] group">
               <img
-                alt="Fe, carácter y excelencia deportiva en Boga Swim Academy"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                src="/assets/gallery/hero-prayer-circle.jpg"
+                alt="Valores y fe vivencial en Boga Swim Academy"
+                className="w-full h-full object-cover object-[center_30%] transition-transform duration-500 group-hover:scale-[1.02]"
+                src="/assets/gallery/girls-praying-boga.jpg"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-transparent to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-transparent to-transparent pointer-events-none"></div>
               <div className="absolute bottom-3 left-3 right-3 text-surface-bright text-xs font-semibold drop-shadow">
-                Fe, carácter y excelencia deportiva
+                Fe y valores en cada clase
               </div>
             </div>
 
-            <div className="relative rounded-2xl overflow-hidden shadow-sm border border-slate-100 min-h-[240px] sm:min-h-[300px] group">
+            <div className="relative rounded-2xl overflow-hidden shadow-sm border border-slate-100 aspect-[4/3] sm:aspect-[3/4] group">
               <img
-                alt="Alegría, serenidad y confianza"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                src="/assets/gallery/girl-floating-serene.jpg"
+                alt="Acompañamiento seguro y afectivo en el agua"
+                className="w-full h-full object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-[1.02]"
+                src="/assets/gallery/coach-baby-learning.jpg"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-transparent to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-transparent to-transparent pointer-events-none"></div>
               <div className="absolute bottom-3 left-3 right-3 text-surface-bright text-xs font-semibold drop-shadow">
-                Alegría, serenidad y confianza
+                Acompañamiento seguro y afectivo
               </div>
             </div>
           </div>

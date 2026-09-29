@@ -89,55 +89,26 @@ export const Hero: React.FC = () => {
             </div>
           </div>
 
-          {/* Columna derecha con fotografía principal solicitada y badges flotantes */}
+          {/* Columna derecha con fotografía principal optimizada para móviles */}
           <div className="lg:col-span-5 relative mt-4 lg:mt-0">
-            <div className="relative w-full aspect-[4/3] sm:aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-slate-200/60 bg-surface-container group">
+            <div className="relative w-full aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-slate-200/60 bg-surface-container group">
               <img
                 alt="Comunidad formativa Boga Swim Academy"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                className="w-full h-full object-cover object-[center_6%] sm:object-[center_10%] transition-transform duration-500 group-hover:scale-[1.02]"
                 src="/assets/gallery/hero-prayer-circle.jpg"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/30 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-transparent to-transparent pointer-events-none"></div>
 
-              <div className="absolute bottom-3 sm:bottom-5 left-3 sm:left-5 right-3 sm:right-5 z-20 flex flex-col gap-2.5 sm:gap-3">
-                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full">
-                  <div className="inline-flex items-center gap-2 bg-surface-container-lowest/95 backdrop-blur-md border border-white/60 py-1.5 px-2.5 rounded-2xl shadow-md shrink-0">
-                    <div className="w-7 h-7 rounded-xl bg-amber-100/90 text-amber-700 flex items-center justify-center shrink-0 font-bold text-xs">
-                      43
-                    </div>
-                    <div className="flex flex-col pr-1">
-                      <span className="font-bold text-xs text-primary leading-tight">Semanas de</span>
-                      <span className="text-[11px] text-on-surface-variant font-medium leading-tight">formación continua</span>
-                    </div>
+              <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4 z-20 flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-2 bg-surface-container-lowest/95 backdrop-blur-md border border-white/70 py-2 px-3 rounded-2xl shadow-md">
+                  <div className="flex items-center gap-2">
+                    <span className="material-symbols-outlined text-sun-amber text-[18px]">church</span>
+                    <span className="text-xs font-bold text-primary">Oración y valores antes de entrar al agua</span>
                   </div>
-
-                  <div className="inline-flex items-center gap-2 bg-surface-container-lowest/95 backdrop-blur-md border border-white/60 py-1.5 px-2.5 rounded-2xl shadow-md shrink-0">
-                    <span className="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-secondary text-surface-bright font-bold text-xs shadow-sm">
-                      5.0
-                    </span>
-                    <div className="flex flex-col">
-                      <div className="flex text-sun-amber leading-none">
-                        <span className="material-symbols-outlined text-[13px] sm:text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                        <span className="material-symbols-outlined text-[13px] sm:text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                        <span className="material-symbols-outlined text-[13px] sm:text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                        <span className="material-symbols-outlined text-[13px] sm:text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                        <span className="material-symbols-outlined text-[13px] sm:text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                      </div>
-                      <span className="text-[11px] font-semibold text-primary leading-tight mt-0.5">
-                        Confianza familiar comprobada
-                      </span>
-                    </div>
+                  <div className="flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200/50 shrink-0">
+                    <span className="material-symbols-outlined text-sun-amber text-[13px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                    <span className="text-xs font-bold text-tertiary">5.0</span>
                   </div>
-                </div>
-
-                <div className="flex flex-col gap-0.5 text-surface-bright bg-primary/60 backdrop-blur-md p-2.5 sm:p-3 rounded-xl border border-white/10">
-                  <span className="text-xs font-bold text-sun-amber flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[16px] sm:text-[17px]">church</span>
-                    Fundamentos y principios
-                  </span>
-                  <p className="font-medium text-xs leading-snug text-white/95">
-                    Oración, enfoque y respeto mutuo antes de cada inmersión.
-                  </p>
                 </div>
               </div>
             </div>

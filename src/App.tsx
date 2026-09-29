@@ -12,7 +12,6 @@ import { LocationSection } from './components/LocationSection';
 import { TestimonialsPlaceholder } from './components/TestimonialsPlaceholder';
 import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
-import { WhatsAppFloating } from './components/WhatsAppFloating';
 
 export const App: React.FC = () => {
   return (
@@ -60,9 +59,6 @@ export const App: React.FC = () => {
 
       {/* Pie de página institucional */}
       <Footer />
-
-      {/* Botón flotante de WhatsApp */}
-      <WhatsAppFloating />
     </div>
   );
 };
