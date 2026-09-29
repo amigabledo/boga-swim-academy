@@ -113,83 +113,83 @@ export const Methodology: React.FC = () => {
           </ScrollReveal>
         </div>
 
-        {/* Fila inferior: Evolución metódica paso a paso (equilibrada con la fila superior) */}
-        <ScrollReveal delay={200}>
-          <div className="bg-surface-container-low border border-slate-200/50 p-5 sm:p-7 lg:p-8 rounded-2xl sm:rounded-3xl">
+        {/* Fila inferior: Evolución metódica paso a paso (alineada exactamente con la cuadrícula superior) */}
+        <div className="pt-2 sm:pt-4">
+          <ScrollReveal delay={200}>
             <div className="mb-5 sm:mb-6">
               <h3 className="text-lg sm:text-xl font-bold text-primary mb-1">Evolución metódica paso a paso</h3>
               <p className="text-xs sm:text-sm text-on-surface-variant">
                 Los 4 peldaños esenciales que cada nadador recorre en Boga: inmersión, respiración, flotación, autonomía y estilo.
               </p>
             </div>
+          </ScrollReveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
-              <ScrollReveal delay={250} className="h-full">
-                <div className="bg-surface-container-lowest border border-slate-200/80 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col justify-between group">
-                  <div>
-                    <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary font-extrabold text-sm flex items-center justify-center mb-3">
-                      01
-                    </div>
-                    <h4 className="font-bold text-sm text-primary mb-1.5 leading-snug">
-                      Adaptación y seguridad
-                    </h4>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
+            <ScrollReveal delay={250} className="h-full">
+              <div className="bg-surface-container-lowest border border-slate-200/80 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col justify-between group">
+                <div>
+                  <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary font-extrabold text-sm flex items-center justify-center mb-3">
+                    01
                   </div>
-                  <p className="text-xs text-on-surface-variant leading-relaxed pt-2 border-t border-slate-100">
-                    Superación del miedo al agua, inmersiones lúdicas y orientación espacial sin elementos restrictivos.
-                  </p>
+                  <h4 className="font-bold text-sm text-primary mb-1.5 leading-snug">
+                    Adaptación y seguridad
+                  </h4>
                 </div>
-              </ScrollReveal>
+                <p className="text-xs text-on-surface-variant leading-relaxed pt-2 border-t border-slate-100">
+                  Superación del miedo al agua, inmersiones lúdicas y orientación espacial sin elementos restrictivos.
+                </p>
+              </div>
+            </ScrollReveal>
 
-              <ScrollReveal delay={350} className="h-full">
-                <div className="bg-surface-container-lowest border border-slate-200/80 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col justify-between group">
-                  <div>
-                    <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary font-extrabold text-sm flex items-center justify-center mb-3">
-                      02
-                    </div>
-                    <h4 className="font-bold text-sm text-primary mb-1.5 leading-snug">
-                      Alineación y fundamentos
-                    </h4>
+            <ScrollReveal delay={350} className="h-full">
+              <div className="bg-surface-container-lowest border border-slate-200/80 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col justify-between group">
+                <div>
+                  <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary font-extrabold text-sm flex items-center justify-center mb-3">
+                    02
                   </div>
-                  <p className="text-xs text-on-surface-variant leading-relaxed pt-2 border-t border-slate-100">
-                    Dominio del equilibrio horizontal, patada sostenida y respiración lateral rítmica sin tensión en la nuca.
-                  </p>
+                  <h4 className="font-bold text-sm text-primary mb-1.5 leading-snug">
+                    Alineación y fundamentos
+                  </h4>
                 </div>
-              </ScrollReveal>
+                <p className="text-xs text-on-surface-variant leading-relaxed pt-2 border-t border-slate-100">
+                  Dominio del equilibrio horizontal, patada sostenida y respiración lateral rítmica sin tensión en la nuca.
+                </p>
+              </div>
+            </ScrollReveal>
 
-              <ScrollReveal delay={450} className="h-full">
-                <div className="bg-surface-container-lowest border border-slate-200/80 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col justify-between group">
-                  <div>
-                    <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary font-extrabold text-sm flex items-center justify-center mb-3">
-                      03
-                    </div>
-                    <h4 className="font-bold text-sm text-primary mb-1.5 leading-snug">
-                      Desarrollo de estilos
-                    </h4>
+            <ScrollReveal delay={450} className="h-full">
+              <div className="bg-surface-container-lowest border border-slate-200/80 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col justify-between group">
+                <div>
+                  <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary font-extrabold text-sm flex items-center justify-center mb-3">
+                    03
                   </div>
-                  <p className="text-xs text-on-surface-variant leading-relaxed pt-2 border-t border-slate-100">
-                    Coordinación de brazos y respiración en crol y dorso, seguida de introducción a pecho y mariposa.
-                  </p>
+                  <h4 className="font-bold text-sm text-primary mb-1.5 leading-snug">
+                    Desarrollo de estilos
+                  </h4>
                 </div>
-              </ScrollReveal>
+                <p className="text-xs text-on-surface-variant leading-relaxed pt-2 border-t border-slate-100">
+                  Coordinación de brazos y respiración en crol y dorso, seguida de introducción a pecho y mariposa.
+                </p>
+              </div>
+            </ScrollReveal>
 
-              <ScrollReveal delay={550} className="h-full">
-                <div className="bg-surface-container-lowest border border-slate-200/80 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col justify-between group">
-                  <div>
-                    <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary font-extrabold text-sm flex items-center justify-center mb-3">
-                      04
-                    </div>
-                    <h4 className="font-bold text-sm text-primary mb-1.5 leading-snug">
-                      Optimización y liderazgo
-                    </h4>
+            <ScrollReveal delay={550} className="h-full">
+              <div className="bg-surface-container-lowest border border-slate-200/80 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col justify-between group">
+                <div>
+                  <div className="w-8 h-8 rounded-lg bg-secondary/10 text-secondary font-extrabold text-sm flex items-center justify-center mb-3">
+                    04
                   </div>
-                  <p className="text-xs text-on-surface-variant leading-relaxed pt-2 border-t border-slate-100">
-                    Eficiencia energética, velocidad, técnicas de salvamento y vivencia de virtudes en el podio de la vida.
-                  </p>
+                  <h4 className="font-bold text-sm text-primary mb-1.5 leading-snug">
+                    Optimización y liderazgo
+                  </h4>
                 </div>
-              </ScrollReveal>
-            </div>
+                <p className="text-xs text-on-surface-variant leading-relaxed pt-2 border-t border-slate-100">
+                  Eficiencia energética, velocidad, técnicas de salvamento y vivencia de virtudes en el podio de la vida.
+                </p>
+              </div>
+            </ScrollReveal>
           </div>
-        </ScrollReveal>
+        </div>
       </div>
     </section>
   );

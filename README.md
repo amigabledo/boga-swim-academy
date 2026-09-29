@@ -83,6 +83,7 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Desduplicación total de fotografías en todo el sitio: sustitución de imágenes repetidas en filosofía (`Storytelling.tsx`) y galería (`EditorialGallery.tsx`) por fotografías auténticas de alta resolución (`girls-praying-boga.jpg`, `coach-baby-learning.jpg`, `kids-row-prayer.jpg`, `girl-pink-cap-edge.jpg`).
   * Restauración de la altura completa de las fotografías de filosofía (`Storytelling.tsx`), garantizando que abarquen toda la altura vertical de la sección alineadas con las tarjetas de misión, visión y pilares.
   * Armonización simétrica de los cuadros de metodología (`Methodology.tsx`): balance de proporciones, padding (`p-5`) y escala tipográfica entre las 4 métricas superiores y los 4 peldaños formativos inferiores, logrando una estética uniforme y equilibrada.
+  * Alineación y simetría de la cuadrícula de «Evolución metódica paso a paso» (`Methodology.tsx`): reestructuración del contenedor para que los 4 peldaños compartan exactamente el ancho y la alineación columnar con las 4 tarjetas de métricas superiores al 100% de zoom y en todos los dispositivos.
   * Implementación del sistema de animación progresiva al hacer scroll (`ScrollReveal.tsx`): revelado profesional y fluido de secciones, tarjetas y mosaicos con transiciones aceleradas por hardware (`cubic-bezier(0.16, 1, 0.3, 1)`) y efectos escalonados (stagger).
 
 ---
