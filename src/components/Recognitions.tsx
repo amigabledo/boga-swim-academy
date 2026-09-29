@@ -1,83 +1,72 @@
 import React from 'react';
-import { Award, Zap, Compass, Star } from 'lucide-react';
-import { RECOGNITIONS_DATA } from '../data/academyData';
 
 export const Recognitions: React.FC = () => {
   return (
-    <section className="py-20 lg:py-28 bg-stone-50 border-b border-slate-100 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Encabezado */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold uppercase tracking-wider mb-4 border border-amber-200">
-            <Award className="w-3.5 h-3.5 text-amber-600" />
-            <span>Distinciones de mérito</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Reconocimientos oficiales de Boga Swim Academy
+    <section className="w-full py-20 lg:py-24 bg-surface" id="reconocimientos">
+      <div className="w-full px-6 lg:px-12 max-w-7xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <span className="text-xs font-bold text-secondary tracking-normal block mb-1">Distinciones de mérito</span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight mb-2">
+            <span>Reconocimientos oficiales</span>
+            <br />
+            <span>de Boga Swim Academy</span>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600">
-            En nuestra academia premiamos tanto la excelencia técnica como la actitud del corazón: el coraje para vencer temores y la perseverancia para abrir camino.
+          <p className="text-sm sm:text-base text-on-surface-variant">
+            En nuestra academia premiamos de manera integral dos pilares esenciales: la aptitud técnica en el agua y la actitud ejemplar del carácter.
           </p>
         </div>
 
-        {/* Las dos distinciones en presentación editorial de alto nivel */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-          {RECOGNITIONS_DATA.map((rec) => (
-            <div
-              key={rec.id}
-              className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden flex flex-col justify-between"
-            >
-              {/* Sutil halo decorativo */}
-              <div
-                className={`absolute top-0 right-0 w-64 h-64 bg-gradient-to-br ${rec.gradient} rounded-full blur-2xl pointer-events-none`}
-              />
-
-              <div className="relative z-10 space-y-6">
-                <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-stone-800 text-white flex items-center justify-center shadow-md">
-                    {rec.id === 'honor-fares' ? (
-                      <Zap className="w-6 h-6 text-amber-400" />
-                    ) : (
-                      <Star className="w-6 h-6 text-stone-300" />
-                    )}
-                  </div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                    Distinción especial
-                  </span>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Distinción Honor Fares */}
+          <div className="bg-surface-container-lowest border border-slate-100 p-8 rounded-3xl shadow-sm flex flex-col justify-between transition-all duration-300 hover:shadow-lg hover:scale-[1.02]">
+            <div>
+              <div className="flex items-start justify-between mb-4">
+                <div className="w-14 h-14 rounded-2xl bg-amber-100/70 text-amber-700 flex items-center justify-center">
+                  <span className="material-symbols-outlined text-[32px]">military_tech</span>
                 </div>
-
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                    {rec.title}
-                  </h3>
-                  <p className="text-sm font-bold text-stone-800 mt-1">
-                    {rec.tagline}
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 text-xs sm:text-sm text-slate-700 italic">
-                  «{rec.meaning}»
-                </div>
-
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                    Criterio de otorgamiento
-                  </p>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {rec.criteria}
-                  </p>
-                </div>
+                <span className="px-3 py-1 rounded-full bg-surface-container-high text-xs font-semibold text-primary">
+                  Distinción especial
+                </span>
               </div>
-
-              <div className="relative z-10 pt-6 mt-6 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-slate-500">
-                <Compass className="w-4 h-4 text-stone-600" />
-                <span>Incentivo a la constancia y superación personal</span>
+              <div className="flex flex-col gap-2">
+                <h3 className="text-2xl font-bold text-primary">Honor Fares</h3>
+                <span className="text-xs font-bold text-secondary">Hombres de brecha</span>
+                <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed mt-1">
+                  Por ser abridores de brechas. Reconoce al nadador que muestra un nivel avanzado en los estilos de natación, combinando una sobresaliente aptitud técnica con una actitud valiente de determinación frente a los desafíos en el agua.
+                </p>
               </div>
             </div>
-          ))}
-        </div>
+            <div className="bg-surface-container-low border border-slate-200/40 p-3.5 rounded-xl mt-6 text-xs text-on-surface-variant flex items-center gap-2">
+              <span className="material-symbols-outlined text-secondary text-[18px]">verified</span>
+              <span>Criterio: Aptitud técnica en estilos y actitud de apertura de brecha con determinación constante.</span>
+            </div>
+          </div>
 
+          {/* Distinción Honor Josué */}
+          <div className="bg-surface-container-lowest border border-slate-100 p-8 rounded-3xl shadow-sm flex flex-col justify-between transition-all duration-300 hover:shadow-lg hover:scale-[1.02]">
+            <div>
+              <div className="flex items-start justify-between mb-4">
+                <div className="w-14 h-14 rounded-2xl bg-secondary-fixed text-secondary flex items-center justify-center">
+                  <span className="material-symbols-outlined text-[32px]">shield_with_heart</span>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-surface-container-high text-xs font-semibold text-primary">
+                  Distinción especial
+                </span>
+              </div>
+              <div className="flex flex-col gap-2">
+                <h3 className="text-2xl font-bold text-primary">Honor Josué</h3>
+                <span className="text-xs font-bold text-secondary">Esfuerzo y valentía</span>
+                <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed mt-1">
+                  Por mostrar esfuerzo y valentía. Reconoce al nadador que muestra buenos niveles de dominio en natación, reflejando aptitud técnica continua y una actitud ejemplar de perseverancia, respeto a sus instructores y compañerismo.
+                </p>
+              </div>
+            </div>
+            <div className="bg-surface-container-low border border-slate-200/40 p-3.5 rounded-xl mt-6 text-xs text-on-surface-variant flex items-center gap-2">
+              <span className="material-symbols-outlined text-secondary text-[18px]">verified</span>
+              <span>Criterio: Dominio de nado comprobado, actitud de valentía, perseverancia y respeto fraternal.</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,159 +1,144 @@
 import React from 'react';
-import { ArrowUpRight, ShieldCheck, Heart, Sparkles, Waves } from 'lucide-react';
-import { ACADEMY_INFO } from '../data/academyData';
 
 export const Hero: React.FC = () => {
-  const whatsappUrl = `https://wa.me/${ACADEMY_INFO.whatsappRaw}?text=${encodeURIComponent(
-    'Hola, quiero información sobre inscripciones en Boga Swim Academy.'
-  )}`;
+  const whatsappUrl =
+    'https://wa.me/18496791032?text=' +
+    encodeURIComponent('Hola, deseo solicitar información e inscribirme en Boga Swim Academy');
 
   return (
-    <section id="inicio" className="relative pt-24 sm:pt-28 pb-16 lg:pb-24 overflow-hidden bg-gradient-to-b from-warm-50 via-white to-warm-100">
-      {/* Elementos decorativos sutiles de fondo (ondas y reflejos acuáticos) */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-stone-200/40 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
-      <div className="absolute top-1/2 left-0 w-80 h-80 bg-boga-yellow/10 rounded-full blur-3xl pointer-events-none -ml-20"></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* Columna editorial izquierda: Tipografía y llamados a la acción */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-8">
-            
-            {/* Tagline superior en tipo oración */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-100 border border-stone-200/60 text-stone-800 text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
-              <span className="flex h-2 w-2 rounded-full bg-stone-400 animate-ping" />
-              <span>Boga mar adentro</span>
-              <span className="text-stone-400">|</span>
-              <span className="text-stone-600 font-normal">Lucas 5:4</span>
+    <section className="relative w-full overflow-hidden bg-gradient-to-b from-surface-ice/70 via-surface to-background pt-8 pb-16 lg:py-24" id="inicio">
+      <div className="w-full px-6 lg:px-12 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Columna izquierda de texto y llamados a la acción */}
+          <div className="lg:col-span-7 flex flex-col gap-6 z-10">
+            <div className="inline-flex items-center gap-2.5 bg-surface-container-high/90 border border-surface-variant/40 px-3.5 py-1.5 rounded-full self-start shadow-sm">
+              <span className="w-2.5 h-2.5 rounded-full bg-aquatic-emerald animate-pulse"></span>
+              <span className="text-xs font-semibold text-primary tracking-normal">
+                Inscripciones abiertas • Santo Domingo Oeste
+              </span>
             </div>
 
-            {/* Titular principal con jerarquía editorial fuerte */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1] sm:leading-[1.12]">
-              Natación que forma{' '}
-              <span className="text-stone-700">
-                habilidades
+            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-primary tracking-tight leading-[1.12]">
+              Natación que forma <span className="text-secondary">habilidades</span>, carácter y{' '}
+              <span className="relative inline-block text-primary">
+                propósito
+                <span className="absolute -bottom-1 left-0 w-full h-2 bg-sun-amber/35 -rotate-1 rounded-full"></span>
               </span>
-              , carácter y propósito.
+              .
             </h1>
 
-            {/* Párrafo descriptivo claro y emocional */}
-            <p className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-2xl leading-relaxed font-normal">
-              En Boga Swim Academy acompañamos a cada nadador a descubrir su potencial en el agua. 
-              Unimos la enseñanza técnica deportiva de alto nivel con principios bíblicos y valores de vida, en un entorno seguro y familiar en Santo Domingo Oeste.
+            <p className="text-lg text-on-surface-variant leading-relaxed max-w-xl font-normal">
+              En Boga Swim Academy acompañamos a cada nadador a descubrir su potencial en el agua. Unimos la enseñanza técnica de alto nivel con principios bíblicos y valores de vida, en un entorno seguro y familiar en Santo Domingo Oeste.
             </p>
 
-            {/* Botones de acción principales */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
+            {/* Botones de acción directa */}
+            <div className="flex flex-wrap items-center gap-4 pt-1">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl text-base font-bold text-slate-900 bg-boga-yellow hover:bg-boga-yellow-dark shadow-lg shadow-boga-yellow/20 hover:shadow-xl transition-all duration-200 group"
+                className="inline-flex items-center gap-2 bg-sun-amber hover:bg-tertiary-fixed-dim text-tertiary font-bold text-sm px-7 py-3.5 rounded-full shadow-[0_4px_14px_rgba(245,158,11,0.25)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
               >
-                <span>Quiero inscribir a mi hijo</span>
-                <ArrowUpRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <span className="material-symbols-outlined text-[20px]">chat</span>
+                <span>Quiero información e inscripción</span>
               </a>
 
               <a
-                href="#programas"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl text-base font-semibold text-slate-700 bg-white hover:bg-stone-50 border border-stone-200 shadow-sm transition-all duration-200"
+                href="tel:+18496791032"
+                className="inline-flex items-center gap-2 bg-surface-container-lowest hover:bg-surface-container-low text-primary font-semibold text-sm px-6 py-3.5 rounded-full border border-slate-200/80 shadow-sm transition-all duration-200"
               >
-                <Waves className="w-4 h-4 text-boga-sky" />
-                <span>Conocer los programas</span>
+                <span className="material-symbols-outlined text-[20px] text-secondary">call</span>
+                <span>Llamar al 849-679-1032</span>
               </a>
             </div>
 
-            {/* Puntos de valor y confianza */}
-            <div className="pt-4 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-3 gap-4">
-              <div className="flex items-start gap-2.5">
-                <div className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 mt-0.5">
-                  <ShieldCheck className="w-4 h-4" />
+            {/* Insignias de confianza */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div className="flex items-center gap-3 bg-surface-container-lowest/90 border border-slate-100 p-3 rounded-2xl shadow-sm">
+                <div className="w-9 h-9 rounded-xl bg-surface-container-highest/80 flex items-center justify-center shrink-0 text-secondary">
+                  <span className="material-symbols-outlined text-[20px]">verified_user</span>
                 </div>
-                <div>
-                  <p className="text-xs text-slate-500 font-medium">Seguridad</p>
-                  <p className="text-sm font-semibold text-slate-800">Entorno protegido</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5">
-                <div className="p-1.5 rounded-lg bg-amber-50 text-boga-yellow-dark mt-0.5">
-                  <Sparkles className="w-4 h-4" />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-500 font-medium">Temporada anual</p>
-                  <p className="text-sm font-semibold text-slate-800">43 semanas</p>
+                <div className="flex flex-col">
+                  <span className="text-xs font-bold text-primary">Entorno protegido</span>
+                  <span className="text-[11px] text-on-surface-variant">100% supervisado</span>
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5 col-span-2 sm:col-span-1">
-                <div className="p-1.5 rounded-lg bg-rose-50 text-rose-600 mt-0.5">
-                  <Heart className="w-4 h-4" />
+              <div className="flex items-center gap-3 bg-surface-container-lowest/90 border border-slate-100 p-3 rounded-2xl shadow-sm">
+                <div className="w-9 h-9 rounded-xl bg-surface-container-highest/80 flex items-center justify-center shrink-0 text-secondary">
+                  <span className="material-symbols-outlined text-[20px]">groups</span>
                 </div>
-                <div>
-                  <p className="text-xs text-slate-500 font-medium">Formación integral</p>
-                  <p className="text-sm font-semibold text-slate-800">Técnica y valores</p>
+                <div className="flex flex-col">
+                  <span className="text-xs font-bold text-primary">Atención dedicada</span>
+                  <span className="text-[11px] text-on-surface-variant">4-6 alumnos por coach</span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 bg-surface-container-lowest/90 border border-slate-100 p-3 rounded-2xl shadow-sm">
+                <div className="w-9 h-9 rounded-xl bg-surface-container-highest/80 flex items-center justify-center shrink-0 text-secondary">
+                  <span className="material-symbols-outlined text-[20px]">workspace_premium</span>
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-xs font-bold text-primary">Formación integral</span>
+                  <span className="text-[11px] text-on-surface-variant">Técnica y valores de fe</span>
                 </div>
               </div>
             </div>
-
           </div>
 
-          {/* Columna editorial derecha: Composición fotográfica real asimétrica */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              
-              {/* Marco fotográfico principal */}
-              <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl shadow-slate-900/15 border-4 border-white bg-slate-100 aspect-[4/5] sm:aspect-[4/5]">
-                <img
-                  src="/assets/gallery/coach-circle-prayer.jpg"
-                  alt="Momento de oración y preparación antes de entrar a la piscina en Boga Swim Academy"
-                  className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
-                />
-                
-                {/* Degradado para texto superpuesto */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
-                
-                {/* Leyenda editorial integrada en la foto */}
-                <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 text-white">
-                  <span className="inline-block px-2.5 py-1 rounded bg-boga-yellow text-slate-950 text-xs font-bold uppercase tracking-wider mb-2">
-                    Momento real
+          {/* Columna derecha con imagen principal y badges flotantes */}
+          <div className="lg:col-span-5 relative mt-4 lg:mt-0">
+            <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-xl border border-slate-200/60 bg-surface-container group">
+              <img
+                alt="Comunidad formativa Boga Swim Academy"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                src="/assets/gallery/girls-praying-boga.jpg"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+
+              <div className="absolute bottom-5 left-5 right-5 z-20 flex flex-col gap-3">
+                <div className="flex flex-row items-center gap-2.5 flex-nowrap w-full">
+                  <div className="inline-flex items-center gap-2 bg-surface-container-lowest/95 backdrop-blur-md border border-white/60 py-1.5 px-2.5 rounded-2xl shadow-xl transition-all duration-300 hover:scale-105 shrink-0">
+                    <div className="w-7 h-7 rounded-xl bg-amber-100/90 text-amber-700 flex items-center justify-center shrink-0 font-bold text-xs">
+                      43
+                    </div>
+                    <div className="flex flex-col pr-1">
+                      <span className="font-bold text-xs text-primary leading-tight">Semanas de</span>
+                      <span className="text-[11px] text-on-surface-variant font-medium leading-tight">formación continua</span>
+                    </div>
+                  </div>
+
+                  <div className="inline-flex items-center gap-2 bg-surface-container-lowest/95 backdrop-blur-md border border-white/60 py-1.5 px-2.5 rounded-2xl shadow-xl transition-all duration-300 hover:scale-105 shrink-0">
+                    <span className="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-secondary text-surface-bright font-bold text-xs shadow-sm">
+                      5.0
+                    </span>
+                    <div className="flex flex-col">
+                      <div className="flex text-sun-amber leading-none">
+                        <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                        <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                        <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                        <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                        <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                      </div>
+                      <span className="text-[11px] font-semibold text-primary leading-tight mt-0.5">
+                        Confianza familiar comprobada
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1 text-surface-bright bg-primary/40 backdrop-blur-sm p-3 rounded-xl border border-white/10">
+                  <span className="text-xs font-bold text-sun-amber flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[17px]">church</span>
+                    Fundamentos y principios
                   </span>
-                  <p className="text-base sm:text-lg font-bold leading-snug">
-                    Unión, oración y respeto antes de cada inmersión.
-                  </p>
-                  <p className="text-xs sm:text-sm text-slate-200 mt-1">
-                    Clase impartida en la piscina de Santo Domingo Oeste.
+                  <p className="font-medium text-xs sm:text-sm leading-snug text-white/95">
+                    Oración, enfoque y respeto mutuo antes de cada inmersión.
                   </p>
                 </div>
               </div>
-
-              {/* Fotografía secundaria superpuesta (bebé con entrenador) */}
-              <div className="absolute -bottom-6 -left-6 sm:-left-8 z-20 w-36 sm:w-44 rounded-xl overflow-hidden shadow-xl border-4 border-white bg-white">
-                <img
-                  src="/assets/gallery/baby-coach-shoulder.jpg"
-                  alt="Entrenador guiando a un niño en el agua con paciencia y ternura"
-                  className="w-full h-32 sm:h-36 object-cover"
-                />
-                <div className="p-2 bg-white text-center">
-                  <p className="text-[11px] font-bold text-slate-800 leading-tight">Atención cercana</p>
-                  <p className="text-[10px] text-slate-500">Paso a paso</p>
-                </div>
-              </div>
-
-              {/* Tarjeta flotante de acreditación de valores */}
-              <div className="absolute -top-4 -right-4 sm:-right-6 z-20 bg-white/95 backdrop-blur-sm p-3.5 sm:p-4 rounded-xl shadow-xl border border-slate-100 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-boga-sky/20 flex items-center justify-center text-boga-navy font-bold">
-                  <Waves className="w-5 h-5 text-boga-navy" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-slate-900">10 principios bíblicos</p>
-                  <p className="text-[11px] text-slate-500">Un valor cada mes</p>
-                </div>
-              </div>
-
             </div>
           </div>
-
         </div>
       </div>
     </section>

@@ -68,6 +68,16 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Actualización de los 4 programas formativos (Mekaddesh, Hidékel, Maranatha, Ebenezer) con imágenes reales de cada etapa.
   * Expansión de la galería editorial a 12 momentos auténticos de valores, ternura, flotación, juego y técnica deportiva.
 
+* **Integración del rediseño oficial desde Google Stitch:**
+  * Incorporación del sistema de diseño completo de Google Stitch (`DESIGN.md` y `code.html`).
+  * Configuración de la paleta náutica luminosa en `tailwind.config.js` (`primary`, `secondary`, `surface`, `surface-container-*`, `sun-amber`, `aquatic-emerald`, `surface-ice`).
+  * Integración de Google Material Symbols Outlined y Plus Jakarta Sans.
+  * Selector interactivo de programas formativos por etapas de edad con fotografías reales y metas pedagógicas.
+  * Módulo dinámico del ciclo mensual de principios bíblicos: sincronización automática con la fecha corriente (`new Date()`), destacando en tiempo real el mes activo, estados completados y próximos, con navegación interactiva.
+  * Mosaico bento auténtico de registro fotográfico real y sección de distinciones de mérito (Honor Fares y Honor Josué).
+  * Enlaces directos a WhatsApp oficial de admisiones (`849-679-1032`) y geolocalización en Google Maps.
+  * Cumplimiento estricto del estándar de redacción en tipo oración (sentence case).
+
 ---
 
 ## Flujo de despliegue en Cloudflare Pages
@@ -84,7 +94,7 @@ El flujo definitivo de despliegue para este proyecto sigue el estándar establec
 3. Registrar los cambios en el control de versiones:
    ```bash
    git add .
-   git commit -m "feat: rediseño visual, favicons optimizados y tarjeta WhatsApp"
+   git commit -m "feat: integracion de rediseno oficial de Google Stitch y ciclo dinamico de valores"
    ```
 
 4. Desplegar directamente a Cloudflare Pages:
@@ -97,5 +107,5 @@ El flujo definitivo de despliegue para este proyecto sigue el estándar establec
 ## Contacto y ubicación
 
 * **Dirección:** Calle 10 de Arroyo Bonito de Manoguayabo #16, Santo Domingo Oeste, República Dominicana.
-* **WhatsApp / teléfono:** 849-879-1012.
+* **WhatsApp / teléfono:** 849-679-1032.
 * **Instagram:** [@bogaswimacademy](https://instagram.com/bogaswimacademy).

@@ -16,50 +16,52 @@ import { WhatsAppFloating } from './components/WhatsAppFloating';
 
 export const App: React.FC = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-stone-50 text-slate-800 antialiased">
+    <div className="bg-surface font-sans text-on-surface antialiased min-h-screen flex flex-col selection:bg-secondary-fixed selection:text-on-secondary-fixed">
       {/* Barra de navegación superior fija */}
       <Navbar />
 
       {/* Contenido principal */}
-      <main className="flex-grow">
-        {/* Portada cinematográfica y editorial */}
-        <Hero />
+      <main className="w-full pt-20 bg-surface flex-1">
+        <div className="flex flex-col w-full">
+          {/* Portada y llamado inicial */}
+          <Hero />
 
-        {/* Storytelling y filosofía «En Boga» */}
-        <Storytelling />
+          {/* Filosofía e identidad */}
+          <Storytelling />
 
-        {/* Experiencia interactiva de programas y niveles */}
-        <ProgramsExperience />
+          {/* Programas formativos por edad con selector interactivo */}
+          <ProgramsExperience />
 
-        {/* Metodología y estructura académica de 43 semanas */}
-        <Methodology />
+          {/* Metodología y estructura académica */}
+          <Methodology />
 
-        {/* Los 10 principios bíblicos mensuales */}
-        <PrinciplesSection />
+          {/* Formación de carácter: 10 principios bíblicos mensuales dinámicos */}
+          <PrinciplesSection />
 
-        {/* Reconocimientos oficiales de honor */}
-        <Recognitions />
+          {/* Reconocimientos oficiales y mérito */}
+          <Recognitions />
 
-        {/* Seguridad, cuidado y confianza para los padres */}
-        <TrustSafety />
+          {/* Seguridad y cuidado integral para los padres */}
+          <TrustSafety />
 
-        {/* Galería editorial con fotografías reales de la academia */}
-        <EditorialGallery />
+          {/* Galería viva en mosaico moderno */}
+          <EditorialGallery />
 
-        {/* Ubicación en Santo Domingo Oeste y mapa */}
-        <LocationSection />
+          {/* Sede e instalaciones en Santo Domingo Oeste */}
+          <LocationSection />
 
-        {/* Espacio para comunidad y familias */}
-        <TestimonialsPlaceholder />
+          {/* Comunidad y testimonios de familias */}
+          <TestimonialsPlaceholder />
 
-        {/* Llamada a la acción final emocional */}
-        <FinalCTA />
+          {/* Banner final de conversión */}
+          <FinalCTA />
+        </div>
       </main>
 
       {/* Pie de página institucional */}
       <Footer />
 
-      {/* Botón flotante permanente de WhatsApp */}
+      {/* Botón flotante de WhatsApp */}
       <WhatsAppFloating />
     </div>
   );

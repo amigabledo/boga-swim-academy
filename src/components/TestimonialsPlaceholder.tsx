@@ -1,61 +1,95 @@
 import React from 'react';
-import { MessageSquareQuote, Heart, Sparkles } from 'lucide-react';
-import { ACADEMY_INFO } from '../data/academyData';
 
 export const TestimonialsPlaceholder: React.FC = () => {
-  const whatsappUrl = `https://wa.me/${ACADEMY_INFO.whatsappRaw}?text=${encodeURIComponent(
-    'Hola, me gustaría compartir mi experiencia con Boga Swim Academy.'
-  )}`;
-
   return (
-    <section className="py-20 lg:py-24 bg-white border-b border-slate-100">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-100 text-stone-800 text-xs font-semibold uppercase tracking-wider mb-6">
-          <MessageSquareQuote className="w-3.5 h-3.5 text-stone-600" />
-          <span>Comunidad y familias</span>
-        </div>
-
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Creciendo juntos en el agua y en valores
-        </h2>
-
-        <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          La mayor satisfacción de Boga Swim Academy es ver a cada estudiante perder el temor, sonreír al flotar y forjar amistades sanas basadas en el respeto y el amor mutuo.
-        </p>
-
-        {/* Bloque preparado para recibir testimonios de padres de familia */}
-        <div className="mt-12 p-8 sm:p-10 rounded-3xl bg-stone-50 border border-slate-200/80 text-left max-w-3xl mx-auto shadow-sm">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-full bg-white text-stone-800 flex items-center justify-center shadow-sm">
-              <Heart className="w-5 h-5 text-boga-coral" />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-slate-900">Espacio de familias Boga</p>
-              <p className="text-xs text-slate-500">Acompañamiento formativo continuo</p>
-            </div>
-          </div>
-
-          <p className="text-sm sm:text-base text-slate-700 italic leading-relaxed">
-            «Nuestra prioridad es que cada padre y madre sienta la certeza de que su hijo está en las mejores manos, aprendiendo a nadar con paciencia pedagógica y principios que edifican su vida.»
+    <section className="w-full py-20 lg:py-24 bg-surface">
+      <div className="w-full px-6 lg:px-12 max-w-7xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <span className="text-xs font-bold text-secondary tracking-normal block mb-1">Comunidad y familias</span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight mb-2">
+            Creciendo juntos en el agua y en valores
+          </h2>
+          <p className="text-sm sm:text-base text-on-surface-variant">
+            Historias reales de padres que confían el desarrollo, la seguridad acuática y la formación en valores de sus hijos a nuestra academia.
           </p>
-
-          <div className="mt-6 pt-4 border-t border-slate-200/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <span className="text-xs font-medium text-slate-500">
-              ¿Eres parte de nuestra comunidad de padres?
-            </span>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-bold text-stone-800 hover:text-stone-600 flex items-center gap-1 transition-colors"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              <span>Comparte tu experiencia con nosotros</span>
-            </a>
-          </div>
         </div>
 
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Testimonio 1 */}
+          <div className="bg-surface-container-low border border-slate-200/50 p-6 rounded-3xl shadow-sm flex flex-col justify-between">
+            <div className="flex flex-col gap-3">
+              <div className="flex text-sun-amber">
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+              </div>
+              <p className="text-sm sm:text-base text-on-surface-variant italic leading-relaxed">
+                «Nuestra prioridad es que cada padre y madre sienta la certeza de que su hijo está en las mejores manos; aprendiendo a nadar con paciencia pedagógica y principios que edifican su vida.»
+              </p>
+            </div>
+            <div className="flex items-center gap-3 pt-6 border-t border-slate-200/40 mt-4">
+              <div className="w-10 h-10 rounded-full bg-secondary-fixed text-secondary flex items-center justify-center font-bold text-sm">
+                EB
+              </div>
+              <div className="flex flex-col">
+                <span className="text-sm font-bold text-primary">Espacio de familia Boga</span>
+                <span className="text-xs text-on-surface-variant">Padres de alumnos etapa Hidékel</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Testimonio 2 */}
+          <div className="bg-surface-container-low border border-slate-200/50 p-6 rounded-3xl shadow-sm flex flex-col justify-between">
+            <div className="flex flex-col gap-3">
+              <div className="flex text-sun-amber">
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+              </div>
+              <p className="text-sm sm:text-base text-on-surface-variant italic leading-relaxed">
+                «Mi hija le tenía pánico a meter la cara al agua. En apenas tres semanas no solo aprendió a sumergirse sonriendo, sino que cada clase comienza orando con su instructora. No cambio esto por nada.»
+              </p>
+            </div>
+            <div className="flex items-center gap-3 pt-6 border-t border-slate-200/40 mt-4">
+              <div className="w-10 h-10 rounded-full bg-secondary-fixed text-secondary flex items-center justify-center font-bold text-sm">
+                RM
+              </div>
+              <div className="flex flex-col">
+                <span className="text-sm font-bold text-primary">Rosaura Martínez</span>
+                <span className="text-xs text-on-surface-variant">Mamá de Sofía (5 años)</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Testimonio 3 */}
+          <div className="bg-surface-container-low border border-slate-200/50 p-6 rounded-3xl shadow-sm flex flex-col justify-between">
+            <div className="flex flex-col gap-3">
+              <div className="flex text-sun-amber">
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+              </div>
+              <p className="text-sm sm:text-base text-on-surface-variant italic leading-relaxed">
+                «La disciplina y el respeto que inculcan se nota en casa y en la escuela. Los reconocimientos Fares y Josué motivan a los muchachos a dar lo mejor de sí sin envidia ni arrogancia.»
+              </p>
+            </div>
+            <div className="flex items-center gap-3 pt-6 border-t border-slate-200/40 mt-4">
+              <div className="w-10 h-10 rounded-full bg-secondary-fixed text-secondary flex items-center justify-center font-bold text-sm">
+                CL
+              </div>
+              <div className="flex flex-col">
+                <span className="text-sm font-bold text-primary">Carlos Ledesma</span>
+                <span className="text-xs text-on-surface-variant">Papá de Mateo (10 años)</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

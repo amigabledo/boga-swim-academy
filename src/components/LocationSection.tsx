@@ -1,120 +1,108 @@
 import React from 'react';
-import { MapPin, Navigation, Phone, MessageCircle, Clock, Calendar } from 'lucide-react';
-import { ACADEMY_INFO } from '../data/academyData';
 
 export const LocationSection: React.FC = () => {
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    'Calle 10 de Arroyo Bonito de Manoguayabo 16, Santo Domingo Oeste, República Dominicana'
-  )}`;
-
-  const whatsappUrl = `https://wa.me/${ACADEMY_INFO.whatsappRaw}?text=${encodeURIComponent(
-    'Hola, deseo saber cómo llegar y consultar horarios en Boga Swim Academy.'
-  )}`;
+  const googleMapsUrl =
+    'https://www.google.com/maps/search/?api=1&query=' +
+    encodeURIComponent('Calle 10 de Arroyo Bonito de Manoguayabo #16, Santo Domingo Oeste, República Dominicana');
+  const whatsappUrl =
+    'https://wa.me/18496791032?text=' +
+    encodeURIComponent('Hola, deseo consultar disponibilidad y horarios en Boga Swim Academy');
 
   return (
-    <section id="ubicacion" className="py-20 lg:py-28 bg-white border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Encabezado */}
-        <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-100 text-stone-800 text-xs font-semibold uppercase tracking-wider mb-4">
-            <MapPin className="w-3.5 h-3.5 text-stone-700" />
-            <span>Sede e instalaciones</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Nuestra ubicación en Santo Domingo Oeste
+    <section className="w-full py-20 lg:py-24 bg-surface-container-low/40" id="ubicacion">
+      <div className="w-full px-6 lg:px-12 max-w-7xl mx-auto">
+        <div className="max-w-2xl mb-12">
+          <span className="text-xs font-bold text-secondary tracking-normal block mb-1">Sede e instalaciones</span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight mb-2">
+            Ven a visitarnos
+            <br />
+            en Santo Domingo Oeste
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600">
+          <p className="text-sm sm:text-base text-on-surface-variant">
             Un espacio acondicionado para la enseñanza acuática en un entorno accesible y protegido para toda la familia.
           </p>
         </div>
 
-        {/* Bloque principal de ubicación */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          
-          {/* Tarjeta de información directa */}
-          <div className="lg:col-span-5 p-8 sm:p-10 rounded-3xl bg-slate-900 text-white flex flex-col justify-between space-y-8 shadow-xl">
-            <div className="space-y-6">
+          {/* Tarjeta de información oficial */}
+          <div className="lg:col-span-5 bg-primary text-surface-bright p-8 rounded-3xl shadow-lg border border-primary-container flex flex-col justify-between">
+            <div className="flex flex-col gap-5">
               <div>
-                <span className="text-amber-400 text-xs font-bold uppercase tracking-wider">Dirección oficial</span>
-                <p className="text-lg sm:text-xl font-bold text-white mt-1 leading-snug">
-                  Calle 10 de Arroyo Bonito de Manoguayabo #16
-                </p>
-                <p className="text-sm text-slate-300 mt-1">
+                <span className="text-xs font-semibold text-sun-amber block mb-1">Dirección oficial</span>
+                <h3 className="text-xl font-bold text-surface-bright">Calle 10 de Arroyo Bonito de Manoguayabo #16</h3>
+                <p className="text-xs sm:text-sm text-surface-container-highest/80 mt-1">
                   Santo Domingo Oeste, República Dominicana
                 </p>
               </div>
 
-              <div className="pt-6 border-t border-white/10 space-y-4">
-                <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-white/10 text-stone-300 mt-0.5">
-                    <Calendar className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-400 font-medium">Ciclo académico</p>
-                    <p className="text-sm font-semibold text-white">Febrero a noviembre (43 semanas)</p>
-                  </div>
+              <div className="flex flex-col gap-3 pt-2">
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm">
+                  <span className="material-symbols-outlined text-secondary-container text-[20px]">calendar_today</span>
+                  <span>Febrero a noviembre (43 semanas)</span>
                 </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-white/10 text-amber-400 mt-0.5">
-                    <Clock className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-400 font-medium">Frecuencia por grupo</p>
-                    <p className="text-sm font-semibold text-white">1 hora semanal por sesión</p>
-                  </div>
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm">
+                  <span className="material-symbols-outlined text-secondary-container text-[20px]">schedule</span>
+                  <span>1 hora semanal por sesión</span>
                 </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="p-2 rounded-lg bg-white/10 text-emerald-400 mt-0.5">
-                    <Phone className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-400 font-medium">Atención telefónica y WhatsApp</p>
-                    <p className="text-sm font-semibold text-white">849-879-1012</p>
-                  </div>
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm">
+                  <span className="material-symbols-outlined text-aquatic-emerald text-[20px]">chat</span>
+                  <span>
+                    Atención directa por WhatsApp: <strong>849-679-1032</strong>
+                  </span>
                 </div>
               </div>
             </div>
 
-            {/* Botones de acción */}
-            <div className="space-y-3 pt-6 border-t border-white/10">
+            <div className="flex flex-col gap-2.5 pt-6">
               <a
+                className="inline-flex items-center justify-center gap-2 bg-surface-bright text-primary font-bold text-sm px-5 py-3 rounded-full shadow hover:bg-surface-container-low transition-all"
                 href={googleMapsUrl}
-                target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-slate-900 bg-white hover:bg-slate-100 transition-colors shadow-sm"
+                target="_blank"
               >
-                <Navigation className="w-4 h-4 text-stone-800" />
+                <span className="material-symbols-outlined text-[18px]">navigation</span>
                 <span>Cómo llegar con Google Maps</span>
               </a>
 
               <a
+                className="inline-flex items-center justify-center gap-2 bg-primary-container text-surface-bright font-semibold text-sm px-5 py-3 rounded-full hover:bg-primary-container/80 transition-all border border-white/10"
                 href={whatsappUrl}
-                target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-white bg-stone-800 hover:bg-stone-700 transition-colors border border-white/20"
+                target="_blank"
               >
-                <MessageCircle className="w-4 h-4" />
+                <span className="material-symbols-outlined text-[18px]">chat</span>
                 <span>Consultar disponibilidad y horarios</span>
               </a>
             </div>
           </div>
 
-          {/* Mapa / Vista geográfica */}
-          <div className="lg:col-span-7 rounded-3xl overflow-hidden border border-slate-200 shadow-md min-h-[350px] relative bg-slate-100">
-            <iframe
-              title="Ubicación de Boga Swim Academy en Santo Domingo Oeste"
-              src="https://maps.google.com/maps?q=Calle+10+de+Arroyo+Bonito+de+Manoguayabo+16+Santo+Domingo+Oeste&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              className="w-full h-full min-h-[380px] lg:min-h-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
+          {/* Sección de mapa visual */}
+          <div className="lg:col-span-7 bg-surface-container-lowest border border-slate-100 rounded-3xl p-3 shadow-sm flex flex-col justify-between overflow-hidden">
+            <div
+              className="w-full h-80 lg:h-full min-h-[320px] rounded-2xl bg-cover bg-center relative flex items-center justify-center shadow-inner overflow-hidden bg-slate-200"
+              style={{
+                backgroundImage:
+                  "url('https://lh3.googleusercontent.com/aida-public/AB6AXuASpqAmYBKJVQyIeXmY7aVJ9o9pgM3GbXOn_XyFLsr51FINT04TIX073ktfv7wRjxUUAe60iIml5gVTUr3xmg0IedQBkwdiy0CpTlibkduTKZzORTHwCuvYaHS2jrFdQT-13hWz19KxMnDyjRTb6Eh7_tBStd9Eqh5dIJx10CpsKxZDNsEFL0qE7dpax0l19R86YkQffmtnL_CpVG57jF6JnyzeaKJS57VNaRu4SnnZuQIjmznha7df')",
+              }}
+            >
+              <div className="absolute inset-0 bg-primary/20 backdrop-blur-[1px]"></div>
+
+              {/* Pin flotante */}
+              <div className="relative bg-surface-container-lowest/95 backdrop-blur-md border border-white/60 p-4 rounded-2xl shadow-xl flex items-center gap-3.5 max-w-xs">
+                <div className="w-10 h-10 rounded-full bg-sun-amber text-tertiary flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-[20px]">location_on</span>
+                </div>
+                <div className="flex flex-col">
+                  <span className="font-bold text-sm text-primary">Boga Swim Academy</span>
+                  <span className="text-xs text-on-surface-variant">Arroyo Bonito de Manoguayabo</span>
+                  <span className="text-[11px] text-aquatic-emerald font-semibold mt-0.5">
+                    ● Abierto para visitas previa cita
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

@@ -1,57 +1,70 @@
 import React from 'react';
-import { ArrowUpRight, MessageCircle, Waves } from 'lucide-react';
-import { ACADEMY_INFO } from '../data/academyData';
 
 export const FinalCTA: React.FC = () => {
-  const whatsappUrl = `https://wa.me/${ACADEMY_INFO.whatsappRaw}?text=${encodeURIComponent(
-    'Hola, quiero inscribir a mi hijo en Boga Swim Academy y conocer la disponibilidad de cupos.'
-  )}`;
+  const whatsappUrl =
+    'https://wa.me/18496791032?text=' +
+    encodeURIComponent('Hola, deseo solicitar información e inscribirme en Boga Swim Academy');
 
   return (
-    <section className="py-20 lg:py-28 bg-gradient-to-b from-stone-50 via-white to-warm-100 text-slate-900 relative overflow-hidden">
-      {/* Elementos decorativos sutiles */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-stone-200/50 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-amber-100/50 rounded-full blur-3xl pointer-events-none"></div>
+    <section
+      className="w-full py-20 lg:py-24 bg-gradient-to-br from-primary via-primary-container to-secondary text-surface-bright relative overflow-hidden"
+      id="inscripcion"
+    >
+      <div className="absolute inset-0 opacity-10 pointer-events-none">
+        <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+          <path d="M0,50 Q25,30 50,50 T100,50 L100,100 L0,100 Z" fill="currentColor"></path>
+        </svg>
+      </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-100 text-stone-800 text-xs font-bold uppercase tracking-wider mb-6 border border-stone-200">
-          <Waves className="w-3.5 h-3.5 text-stone-600" />
-          <span>Boga mar adentro</span>
+      <div className="w-full px-6 lg:px-12 max-w-5xl mx-auto relative z-10 text-center flex flex-col items-center">
+        <div className="inline-flex items-center gap-2 bg-surface-container-lowest/15 backdrop-blur-md px-4 py-1.5 rounded-full mb-4 border border-white/10">
+          <span className="material-symbols-outlined text-sun-amber text-[18px]">how_to_reg</span>
+          <span className="text-xs font-semibold text-surface-bright">Inicia el proceso de admisión</span>
         </div>
 
-        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight max-w-4xl mx-auto">
+        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-surface-bright max-w-3xl mb-3 leading-tight">
           El próximo paso de tu hijo comienza en el agua
         </h2>
 
-        <p className="mt-6 text-base sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          Más que nadar, cultivamos seguridad, perseverancia y propósito. Permítenos acompañar a tu familia en este camino de crecimiento integral.
+        <p className="text-base sm:text-lg text-surface-container-highest/90 max-w-2xl mb-8 font-normal leading-relaxed">
+          Más que nadar, cultivamos seguridad, perseverancia y propósito.
+          <br className="hidden sm:inline" /> Permítenos acompañar a tu familia en este camino de crecimiento integral.
         </p>
 
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-4">
           <a
+            className="inline-flex items-center gap-2 bg-sun-amber hover:bg-tertiary-fixed-dim text-tertiary font-bold text-base px-8 py-3.5 rounded-full shadow-xl hover:scale-105 transition-all duration-200"
             href={whatsappUrl}
-            target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-base font-bold text-slate-950 bg-boga-yellow hover:bg-boga-yellow-dark shadow-xl shadow-boga-yellow/20 hover:scale-105 transition-all duration-200 group"
+            target="_blank"
           >
-            <MessageCircle className="w-5 h-5 text-slate-950" />
+            <span className="material-symbols-outlined text-[22px]">chat</span>
             <span>Quiero información e inscripción</span>
-            <ArrowUpRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
           </a>
 
           <a
-            href="#programas"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl text-base font-semibold text-slate-700 bg-white hover:bg-stone-50 border border-stone-200 transition-all duration-200"
+            className="inline-flex items-center gap-2 bg-surface-container-lowest/20 hover:bg-surface-container-lowest/30 text-surface-bright font-semibold text-base px-6 py-3.5 rounded-full transition-all border border-white/20"
+            href="tel:+18496791032"
           >
-            <span>Ver edades y niveles</span>
+            <span className="material-symbols-outlined text-[20px]">call</span>
+            <span>Llamar al 849-679-1032</span>
           </a>
         </div>
 
-        <p className="mt-6 text-xs text-slate-500">
-          Atención personalizada inmediata vía WhatsApp • Santo Domingo Oeste
-        </p>
-
+        <div className="pt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-surface-container-highest/80">
+          <span className="flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[16px] text-aquatic-emerald">check_circle</span>
+            Evaluación de nivel inicial sin costo
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[16px] text-aquatic-emerald">check_circle</span>
+            Cupos por orden de solicitud
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[16px] text-aquatic-emerald">check_circle</span>
+            Santo Domingo Oeste
+          </span>
+        </div>
       </div>
     </section>
   );

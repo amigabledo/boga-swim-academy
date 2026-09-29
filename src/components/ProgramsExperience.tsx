@@ -1,208 +1,259 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, CheckCircle2, ChevronRight, Waves } from 'lucide-react';
-import { PROGRAMS_DATA, ACADEMY_INFO } from '../data/academyData';
+
+type ProgramId = 'mekaddesh' | 'hidekel' | 'maranatha' | 'ebenezer';
+
+interface ProgramDetail {
+  id: ProgramId;
+  name: string;
+  badge: string;
+  age: string;
+  symbol: string;
+  symbolEmoji?: string;
+  title: string;
+  description: string;
+  skills: string[];
+  image: string;
+  imageAlt: string;
+  tagLeft: string;
+  tagRight: string;
+  whatsappMessage: string;
+}
+
+const programs: ProgramDetail[] = [
+  {
+    id: 'mekaddesh',
+    name: 'Mekaddesh',
+    badge: 'Bebés y maternal',
+    age: '1 a 3 años',
+    symbol: 'Foca',
+    title: 'Programa Mekaddesh',
+    description:
+      'En este primer grupo guiamos al bebé a interactuar de forma positiva con el agua. El acompañamiento constante permite superar el miedo natural, estimulando su bienestar físico y emocional a través del juego y el afecto.',
+    skills: [
+      'Desensibilización y desplazamiento suave',
+      'Control de respiración e inicio de inmersión',
+      'Flotación ventral y dorsal guiada',
+      'Posturas corporales y seguridad acuática',
+    ],
+    image: '/assets/gallery/baby-coach-shoulder.jpg',
+    imageAlt: 'Bebé con coach en Boga Swim Academy',
+    tagLeft: 'Estimulación acuática temprana',
+    tagRight: '100% personalizada',
+    whatsappMessage: 'Hola, deseo consultar cupo en el programa Mekaddesh (1 a 3 años)',
+  },
+  {
+    id: 'hidekel',
+    name: 'Hidékel',
+    badge: 'Infantil / iniciación',
+    age: '4 a 7 años',
+    symbol: '🐬 Delfín',
+    title: 'Programa Hidékel',
+    description:
+      'Orientado a niños en pleno desarrollo motriz. Aprenden independencia en el agua, patada eficiente, respiración rítmica lateral y los primeros pasos del estilo crol y dorso con enfoque en autoconfianza y obediencia a las instrucciones del coach.',
+    skills: [
+      'Propulsión independiente con tabla y fideos',
+      'Respiración bilateral rítmica sin apoyo',
+      'Autonomía y recuperación al borde',
+      'Desarrollo de camaradería y respeto a normas',
+    ],
+    image: '/assets/gallery/toddler-boy-noodle.jpg',
+    imageAlt: 'Iniciación y fundamentos infantiles Hidékel',
+    tagLeft: 'Programa Hidékel (4-7 años)',
+    tagRight: 'Delfín',
+    whatsappMessage: 'Hola, deseo consultar cupo en el programa Hidékel (4 a 7 años)',
+  },
+  {
+    id: 'maranatha',
+    name: 'Maranatha',
+    badge: 'Juvenil y técnica',
+    age: '8 a 13 años',
+    symbol: '🦈 Tiburón',
+    title: 'Programa Maranatha',
+    description:
+      'Perfeccionamiento técnico en los cuatro estilos: crol, dorso, pecho y mariposa. Fortalecimiento de la capacidad aeróbica, virajes, salidas y formación del temple deportivo mediante metas claras y disciplina constante.',
+    skills: [
+      'Eficiencia mecánica en los 4 estilos',
+      'Resistencia física y cadencia de brazada',
+      'Salidas de banco y virajes de campana',
+      'Espíritu de equipo y liderazgo de servicio',
+    ],
+    image: '/assets/gallery/swimmer-girl-goggles.jpg',
+    imageAlt: 'Juvenil y técnica de cuatro estilos Maranatha',
+    tagLeft: 'Programa Maranatha (8-13 años)',
+    tagRight: 'Tiburón',
+    whatsappMessage: 'Hola, deseo consultar cupo en el programa Maranatha (8 a 13 años)',
+  },
+  {
+    id: 'ebenezer',
+    name: 'Ebenezer',
+    badge: 'Avanzado / adultos',
+    age: '14+ años y adultos',
+    symbol: '🐟 Pez vela',
+    title: 'Programa Ebenezer',
+    description:
+      'Para jóvenes y adultos que buscan acondicionamiento físico de alto impacto, corrección técnica minuciosa o preparación para pruebas competitivas y salvamento. Un entorno estimulante donde cada brazada honra la constancia.',
+    skills: [
+      'Optimización hidrodinámica y análisis de ciclo',
+      'Entrenamiento por zonas de frecuencia cardíaca',
+      'Rescate acuático y primeros auxilios básicos',
+      'Mentalidad de resiliencia y superación personal',
+    ],
+    image: '/assets/gallery/teen-swimmer-boga.jpg',
+    imageAlt: 'Avanzado y acondicionamiento Ebenezer',
+    tagLeft: 'Programa Ebenezer (14+ y adultos)',
+    tagRight: 'Pez vela',
+    whatsappMessage: 'Hola, deseo consultar cupo en el programa Ebenezer (14+ años y adultos)',
+  },
+];
 
 export const ProgramsExperience: React.FC = () => {
-  const [selectedProgramId, setSelectedProgramId] = useState<string>(PROGRAMS_DATA[0].id);
-
-  const activeProgram = PROGRAMS_DATA.find((p) => p.id === selectedProgramId) || PROGRAMS_DATA[0];
-
-  const whatsappProgramUrl = `https://wa.me/${ACADEMY_INFO.whatsappRaw}?text=${encodeURIComponent(
-    activeProgram.whatsappMessage
-  )}`;
+  const [activeProgram, setActiveProgram] = useState<ProgramId>('mekaddesh');
+  const current = programs.find((p) => p.id === activeProgram) || programs[0];
 
   return (
-    <section id="programas" className="py-20 lg:py-28 bg-stone-50 relative overflow-hidden">
-      {/* Fondo acuático decorativo */}
-      <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-stone-200/50 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Encabezado editorial */}
-        <div className="text-center max-w-3xl mx-auto mb-14 lg:mb-18">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-100/80 text-stone-800 text-xs font-bold uppercase tracking-wider mb-4">
-            <Waves className="w-3.5 h-3.5 text-stone-600" />
-            <span>Trayectoria formativa</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Programas diseñados para cada etapa de crecimiento
+    <section className="w-full py-20 lg:py-24 bg-surface-container-low/40" id="programas">
+      <div className="w-full px-6 lg:px-12 max-w-7xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <span className="text-xs font-bold text-secondary tracking-normal block mb-1">Trayectoria formativa</span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight mb-2">
+            <span>Programas diseñados para</span>
+            <br />
+            <span>cada etapa de crecimiento</span>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600">
+          <p className="text-sm sm:text-base text-on-surface-variant">
             Una ruta progresiva que acompaña al estudiante desde sus primeros juegos en el agua hasta el dominio técnico integral de los cuatro estilos olímpicos.
           </p>
         </div>
 
-        {/* Barra interactiva de etapas (Progreso visual 1 → 2 → 3 → 4) */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
-          {PROGRAMS_DATA.map((prog, index) => {
-            const isSelected = prog.id === selectedProgramId;
-            return (
-              <button
-                key={prog.id}
-                onClick={() => setSelectedProgramId(prog.id)}
-                className={`relative text-left p-4 sm:p-5 rounded-2xl transition-all duration-300 border ${
-                  isSelected
-                    ? 'bg-white border-stone-800 shadow-lg shadow-stone-800/10 ring-2 ring-stone-800/10 translate-y-[-2px]'
-                    : 'bg-white/70 hover:bg-white border-slate-200/80 hover:border-slate-300 text-slate-600'
-                }`}
-              >
-                {/* Indicador de paso */}
-                <div className="flex items-center justify-between mb-2">
-                  <span
-                    className={`text-xs font-bold px-2 py-0.5 rounded-md ${
-                      isSelected
-                        ? 'bg-stone-800 text-white'
-                        : 'bg-slate-100 text-slate-500'
-                    }`}
-                  >
-                    Etapa {prog.stageNumber}
-                  </span>
-                  <span className="text-xs font-medium text-slate-400">
-                    {prog.ages}
-                  </span>
-                </div>
+        {/* Controles segmentados tipo pestaña */}
+        <div className="flex items-center justify-center mb-10 overflow-x-auto pb-2">
+          <div className="inline-flex p-1.5 bg-surface-container-high rounded-full shadow-inner gap-1">
+            <button
+              onClick={() => setActiveProgram('mekaddesh')}
+              className={`px-4 py-2 rounded-full font-semibold text-xs sm:text-sm transition-all duration-200 ${
+                activeProgram === 'mekaddesh'
+                  ? 'bg-surface-container-lowest text-primary shadow-sm'
+                  : 'text-on-surface-variant hover:text-primary'
+              }`}
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <svg className="w-4 h-4 shrink-0 inline-block text-secondary" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.5 12c-1.3 0-2.3.8-2.7 1.9C15.4 13.3 14 13 12 13s-3.4.3-4.8.9C6.8 12.8 5.8 12 4.5 12 3.1 12 2 13.1 2 14.5c0 1.2.8 2.2 2 2.4.2 2.2 2 4.1 4.5 4.8.6.2 1.3.3 2 .3h3c.7 0 1.4-.1 2-.3 2.5-.7 4.3-2.6 4.5-4.8 1.2-.2 2-1.2 2-2.4 0-1.4-1.1-2.5-2.5-2.5zM12 4a4.5 4.5 0 0 0-4.5 4.5c0 1.1.4 2.1 1 2.9C9.7 11.1 10.8 11 12 11s2.3.1 3.5.4c.6-.8 1-1.8 1-2.9A4.5 4.5 0 0 0 12 4zm-1.5 4a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zm3 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"></path>
+                </svg>
+                <span>Mekaddesh</span>
+              </span>{' '}
+              <span className="text-xs text-secondary font-normal block sm:inline sm:ml-1">(1 - 3 años • Foca)</span>
+            </button>
 
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className={`text-base sm:text-lg font-extrabold ${isSelected ? 'text-stone-900' : 'text-slate-800'}`}>
-                      {prog.name}
-                    </p>
-                    <p className="text-xs text-slate-500 font-medium">
-                      {prog.stageName} • {prog.mascot}
-                    </p>
-                  </div>
-                  <ChevronRight
-                    className={`w-4 h-4 transition-transform ${
-                      isSelected ? 'text-stone-800 translate-x-1' : 'text-slate-300'
-                    }`}
-                  />
-                </div>
+            <button
+              onClick={() => setActiveProgram('hidekel')}
+              className={`px-4 py-2 rounded-full font-semibold text-xs sm:text-sm transition-all duration-200 ${
+                activeProgram === 'hidekel'
+                  ? 'bg-surface-container-lowest text-primary shadow-sm'
+                  : 'text-on-surface-variant hover:text-primary'
+              }`}
+            >
+              🐬 Hidékel <span className="text-xs text-on-surface-variant font-normal block sm:inline sm:ml-1">(4 - 7 años • Delfín)</span>
+            </button>
 
-                {/* Línea de acento inferior */}
-                {isSelected && (
-                  <div
-                    className="absolute bottom-0 left-4 right-4 h-1 rounded-full"
-                    style={{ backgroundColor: prog.accentColor }}
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
+            <button
+              onClick={() => setActiveProgram('maranatha')}
+              className={`px-4 py-2 rounded-full font-semibold text-xs sm:text-sm transition-all duration-200 ${
+                activeProgram === 'maranatha'
+                  ? 'bg-surface-container-lowest text-primary shadow-sm'
+                  : 'text-on-surface-variant hover:text-primary'
+              }`}
+            >
+              🦈 Maranatha <span className="text-xs text-on-surface-variant font-normal block sm:inline sm:ml-1">(8 - 13 años • Tiburón)</span>
+            </button>
 
-        {/* Panel interactivo del programa seleccionado */}
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden transition-all duration-500">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            
-            {/* Información y habilidades (Columna izquierda) */}
-            <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between space-y-6">
-              <div>
-                {/* Encabezado con mascota y edad */}
-                <div className="flex items-center justify-between gap-4 flex-wrap mb-4">
-                  <div className="flex items-center gap-3">
-                    <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800">
-                      Rango: {activeProgram.ages}
-                    </span>
-                    <span className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-stone-100 text-stone-700">
-                      Fase: {activeProgram.stageName}
-                    </span>
-                  </div>
-
-                  {/* Silueta de la mascota oficial */}
-                  <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-200/80">
-                    <img
-                      src={activeProgram.mascotImage}
-                      alt={activeProgram.mascot}
-                      className="w-7 h-7 object-contain"
-                    />
-                    <span className="text-xs font-bold text-slate-700">
-                      Símbolo: {activeProgram.mascot}
-                    </span>
-                  </div>
-                </div>
-
-                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
-                  Programa {activeProgram.name}
-                </h3>
-
-                <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-                  {activeProgram.fullDescription}
-                </p>
-
-                {/* Habilidades desarrolladas */}
-                <div className="mt-6 space-y-3">
-                  <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                    Objetivos formativos y destrezas
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {activeProgram.skills.map((skill) => (
-                      <div
-                        key={skill}
-                        className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
-                        <span className="text-sm font-medium text-slate-700 leading-snug">
-                          {skill}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Estilos incluidos */}
-                <div className="mt-5 p-3.5 rounded-xl bg-stone-50/70 border border-stone-200/80 flex items-center gap-3">
-                  <Waves className="w-4 h-4 text-stone-800 shrink-0" />
-                  <p className="text-xs sm:text-sm text-slate-700">
-                    <strong className="text-stone-800">Estilos de nado:</strong>{' '}
-                    {activeProgram.styles.join(', ')}
-                  </p>
-                </div>
-              </div>
-
-              {/* Botón de acción con mensaje prellenado en WhatsApp */}
-              <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <a
-                  href={whatsappProgramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-slate-900 bg-boga-yellow hover:bg-boga-yellow-dark shadow-md hover:shadow-lg transition-all"
-                >
-                  <span>Consultar sobre el programa {activeProgram.name}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-
-                <span className="text-xs text-slate-500 text-center sm:text-left">
-                  Cupos organizados por edad y nivel
-                </span>
-              </div>
-            </div>
-
-            {/* Fotografía editorial real del programa (Columna derecha) */}
-            <div className="lg:col-span-5 relative min-h-[320px] lg:min-h-full bg-slate-100 overflow-hidden">
-              <img
-                src={activeProgram.realPhoto}
-                alt={`Alumnos del programa ${activeProgram.name} en la piscina de Boga Swim Academy`}
-                className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent"></div>
-
-              {/* Tag flotante */}
-              <div className="absolute bottom-6 left-6 right-6 text-white">
-                <div className="inline-block px-3 py-1 rounded bg-white/20 backdrop-blur-md text-xs font-bold uppercase tracking-wider mb-2">
-                  Fotografía real de la academia
-                </div>
-                <p className="text-lg font-extrabold leading-snug">
-                  Entrenamiento y cuidado en cada brazada
-                </p>
-                <p className="text-xs text-slate-200 mt-1">
-                  Enseñanza estructurada para el grupo {activeProgram.name} ({activeProgram.ages})
-                </p>
-              </div>
-            </div>
-
+            <button
+              onClick={() => setActiveProgram('ebenezer')}
+              className={`px-4 py-2 rounded-full font-semibold text-xs sm:text-sm transition-all duration-200 ${
+                activeProgram === 'ebenezer'
+                  ? 'bg-surface-container-lowest text-primary shadow-sm'
+                  : 'text-on-surface-variant hover:text-primary'
+              }`}
+            >
+              🐟 Ebenezer <span className="text-xs text-on-surface-variant font-normal block sm:inline sm:ml-1">(14+ y adultos • Pez vela)</span>
+            </button>
           </div>
         </div>
 
+        {/* Panel de contenido activo */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-surface-container-lowest p-6 sm:p-10 rounded-3xl border border-slate-100 shadow-sm transition-all duration-300">
+          <div className="lg:col-span-7 flex flex-col gap-4">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="bg-secondary-fixed text-on-secondary-fixed text-xs font-semibold px-3 py-1 rounded-full">
+                {current.badge}
+              </span>
+              <span className="bg-surface-container text-primary text-xs font-semibold px-3 py-1 rounded-full">
+                {current.age}
+              </span>
+              <span className="text-xs text-on-surface-variant flex items-center gap-1.5 font-medium">
+                {current.id === 'mekaddesh' ? (
+                  <>
+                    <svg className="w-4 h-4 shrink-0 inline-block text-secondary" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19.5 12c-1.3 0-2.3.8-2.7 1.9C15.4 13.3 14 13 12 13s-3.4.3-4.8.9C6.8 12.8 5.8 12 4.5 12 3.1 12 2 13.1 2 14.5c0 1.2.8 2.2 2 2.4.2 2.2 2 4.1 4.5 4.8.6.2 1.3.3 2 .3h3c.7 0 1.4-.1 2-.3 2.5-.7 4.3-2.6 4.5-4.8 1.2-.2 2-1.2 2-2.4 0-1.4-1.1-2.5-2.5-2.5zM12 4a4.5 4.5 0 0 0-4.5 4.5c0 1.1.4 2.1 1 2.9C9.7 11.1 10.8 11 12 11s2.3.1 3.5.4c.6-.8 1-1.8 1-2.9A4.5 4.5 0 0 0 12 4zm-1.5 4a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5zm3 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5z"></path>
+                    </svg>
+                    <span>Símbolo: Foca</span>
+                  </>
+                ) : (
+                  <span>Símbolo: {current.symbol}</span>
+                )}
+              </span>
+            </div>
+
+            <h3 className="text-2xl sm:text-3xl font-bold text-primary">{current.title}</h3>
+            <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
+              {current.description}
+            </p>
+
+            <div className="bg-surface-container-low border border-slate-200/50 p-5 rounded-2xl flex flex-col gap-2 my-1">
+              <h4 className="text-xs font-bold text-primary">Objetivos formativos y destrezas:</h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-on-surface-variant">
+                {current.skills.map((skill, idx) => (
+                  <div key={idx} className="flex items-center gap-2">
+                    <span className="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+                    <span>{skill}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-4 pt-2">
+              <a
+                className="inline-flex items-center gap-2 bg-sun-amber hover:bg-tertiary-fixed-dim text-tertiary font-bold text-sm px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all"
+                href={`https://wa.me/18496791032?text=${encodeURIComponent(current.whatsappMessage)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Consultar cupo en {current.title}</span>
+                <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+              </a>
+              <span className="text-xs text-on-surface-variant hidden sm:inline">Piscina y ambiente seguro</span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 relative">
+            <div className="relative w-full aspect-[4/3] sm:aspect-square rounded-2xl overflow-hidden shadow-md border border-slate-100 group">
+              <img
+                alt={current.imageAlt}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                src={current.image}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                <span className="bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-bold text-primary shadow-sm">
+                  {current.tagLeft}
+                </span>
+                <span className="bg-sun-amber text-tertiary px-2.5 py-1 rounded-full text-xs font-bold shadow-sm">
+                  {current.tagRight}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

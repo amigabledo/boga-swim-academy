@@ -1,118 +1,119 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
-import { ACADEMY_INFO } from '../data/academyData';
+import { Menu, X } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('inicio');
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const sections = ['inicio', 'filosofia', 'programas', 'metodologia', 'valores', 'galeria', 'ubicacion'];
+      const scrollPosition = window.scrollY + 120;
+      for (const sectionId of sections) {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            setActiveSection(sectionId);
+            break;
+          }
+        }
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { name: 'Inicio', href: '#inicio' },
-    { name: 'Programas', href: '#programas' },
-    { name: 'Metodología', href: '#metodologia' },
-    { name: 'Nosotros', href: '#nosotros' },
-    { name: 'Galería', href: '#galeria' },
-    { name: 'Ubicación', href: '#ubicacion' },
+    { id: 'inicio', name: 'Inicio', href: '#inicio' },
+    { id: 'filosofia', name: 'Filosofía', href: '#filosofia' },
+    { id: 'programas', name: 'Programas', href: '#programas' },
+    { id: 'metodologia', name: 'Metodología', href: '#metodologia' },
+    { id: 'valores', name: 'Valores', href: '#valores' },
+    { id: 'galeria', name: 'Galería', href: '#galeria' },
+    { id: 'ubicacion', name: 'Ubicación', href: '#ubicacion' },
   ];
 
-  const whatsappUrl = `https://wa.me/${ACADEMY_INFO.whatsappRaw}?text=${encodeURIComponent(
-    'Hola, quiero información sobre las clases de natación en Boga Swim Academy.'
-  )}`;
-
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-md py-3 shadow-sm border-b border-slate-100'
-          : 'bg-white/80 backdrop-blur-sm py-4 border-b border-slate-100/50'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logotipo oficial */}
-          <a href="#inicio" className="flex items-center gap-3 group">
-            <img
-              src="/assets/branding/logo-transparent.png"
-              alt="Boga Swim Academy"
-              className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-            />
-          </a>
+    <header className="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl border-b border-surface-container/60 transition-all duration-300 shadow-[0_1px_8px_rgba(15,43,92,0.04)]">
+      <div className="h-20 w-full px-6 lg:px-12 max-w-7xl mx-auto flex items-center justify-between gap-6">
+        {/* Logotipo oficial */}
+        <a className="flex items-center gap-3.5 shrink-0 group" href="#inicio">
+          <img
+            alt="Boga Swim Academy"
+            className="h-10 w-auto object-contain transition-transform group-hover:scale-105 duration-200"
+            src="/assets/branding/logo-transparent.png"
+          />
+          <div className="hidden sm:flex flex-col">
+            <span className="font-bold text-lg text-primary tracking-tight leading-tight">Boga Swim Academy</span>
+            <span className="text-xs text-secondary font-medium tracking-normal">Formación acuática y valores</span>
+          </div>
+        </a>
 
-          {/* Enlaces escritorio */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
-            {navLinks.map((link) => (
+        {/* Navegación de escritorio */}
+        <nav className="hidden xl:flex items-center gap-7">
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
               <a
-                key={link.name}
+                key={link.id}
                 href={link.href}
-                className="px-3 py-2 text-sm font-medium text-slate-700 hover:text-stone-900 transition-colors rounded-lg hover:bg-slate-50"
+                className={
+                  isActive
+                    ? 'transition-all text-primary font-semibold bg-surface-container-high/80 rounded-full px-4 py-1.5 text-sm'
+                    : 'text-on-surface-variant hover:text-primary transition-colors text-sm font-medium py-1.5'
+                }
               >
                 {link.name}
               </a>
-            ))}
-          </nav>
+            );
+          })}
+        </nav>
 
-          {/* CTA principal */}
-          <div className="hidden sm:flex items-center gap-3">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-stone-900 hover:bg-stone-800 shadow-sm hover:shadow transition-all duration-200 group"
-            >
-              <span>Quiero inscribir a mi hijo</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-          </div>
+        {/* Acciones principales y botón móvil */}
+        <div className="flex items-center gap-3 shrink-0">
+          <a
+            className="inline-flex items-center gap-2 bg-sun-amber hover:bg-tertiary-fixed-dim text-tertiary font-semibold text-sm px-5 py-2.5 rounded-full shadow-[0_4px_14px_rgba(245,158,11,0.25)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+            href="https://wa.me/18496791032?text=Hola,%20deseo%20solicitar%20informaci%C3%B3n%20e%20inscribirme%20en%20Boga%20Swim%20Academy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="material-symbols-outlined text-[18px]">chat</span>
+            <span className="hidden md:inline">Quiero información / Inscribirme</span>
+            <span className="md:hidden">Inscribirme</span>
+          </a>
 
-          {/* Botón menú móvil */}
-          <div className="flex md:hidden">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-700 hover:text-stone-900 hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-boga-yellow"
-              aria-label="Alternar menú de navegación"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="xl:hidden p-2 rounded-xl text-primary hover:bg-surface-container-high transition-colors focus:outline-none"
+            aria-label="Abrir menú"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </div>
 
-      {/* Menú desplegable para móviles */}
+      {/* Menú móvil desplegable */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-3 shadow-xl animate-in slide-in-from-top">
+        <div className="xl:hidden bg-surface-container-lowest border-b border-surface-container/60 px-6 py-4 shadow-xl space-y-2">
           <nav className="flex flex-col space-y-1">
             {navLinks.map((link) => (
               <a
-                key={link.name}
+                key={link.id}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 rounded-lg text-base font-medium text-slate-800 hover:bg-slate-50 hover:text-stone-900"
+                className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                  activeSection === link.id
+                    ? 'bg-surface-container-high text-primary'
+                    : 'text-on-surface-variant hover:bg-surface-container-low hover:text-primary'
+                }`}
               >
                 {link.name}
               </a>
             ))}
           </nav>
-
-          <div className="pt-3 border-t border-slate-100">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-base font-semibold text-white bg-stone-900 hover:bg-stone-800 shadow-sm transition-colors"
-            >
-              <span>Inscribirme por WhatsApp</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          </div>
         </div>
       )}
     </header>
