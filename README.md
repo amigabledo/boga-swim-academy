@@ -87,6 +87,10 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
 * **Ajustes de horario y actualización de fotografía principal:**
   * Reordenamiento del horario de clases en el pie de página (`Footer.tsx`) y sección de ubicación (`LocationSection.tsx`), presentando los miércoles primero que los sábados manteniendo intactos los horarios oficiales.
   * Integración en la portada principal (`Hero.tsx`) de la fotografía auténtica de alta resolución de los alumnos al borde de la piscina pateando agua (`hero-kids-kicking.jpg`), extraída directamente del repositorio de recursos de Google Drive.
+* **Cabeceras de seguridad HTTP y archivo de divulgación de seguridad:**
+  * Implementación de directivas estrictas de seguridad web en `_headers` para Cloudflare Pages: Content-Security-Policy (CSP), Strict-Transport-Security (HSTS con precarga y subdominios), X-Frame-Options (`SAMEORIGIN`), X-Content-Type-Options (`nosniff`), Referrer-Policy, Permissions-Policy, Cross-Origin-Opener-Policy (COOP), Cross-Origin-Resource-Policy (CORP) y Cross-Origin-Embedder-Policy (COEP en modo `credentialless`).
+  * Creación del archivo estándar de seguridad y divulgación de vulnerabilidades `/.well-known/security.txt` según la especificación RFC 9116.
+  * Migración y almacenamiento local de la textura visual del mapa en `/assets/branding/map-preview.jpg`, eliminando dependencias externas de terceros y garantizando total aislamiento y cumplimiento de CORP.
 
 ---
 

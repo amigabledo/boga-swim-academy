@@ -93,8 +93,7 @@ export const LocationSection: React.FC = () => {
               <div
                 className="w-full h-64 sm:h-80 lg:h-full min-h-[260px] sm:min-h-[320px] rounded-xl sm:rounded-2xl bg-cover bg-center relative flex items-center justify-center shadow-inner overflow-hidden bg-slate-200"
                 style={{
-                  backgroundImage:
-                    "url('https://lh3.googleusercontent.com/aida-public/AB6AXuASpqAmYBKJVQyIeXmY7aVJ9o9pgM3GbXOn_XyFLsr51FINT04TIX073ktfv7wRjxUUAe60iIml5gVTUr3xmg0IedQBkwdiy0CpTlibkduTKZzORTHwCuvYaHS2jrFdQT-13hWz19KxMnDyjRTb6Eh7_tBStd9Eqh5dIJx10CpsKxZDNsEFL0qE7dpax0l19R86YkQffmtnL_CpVG57jF6JnyzeaKJS57VNaRu4SnnZuQIjmznha7df')",
+                  backgroundImage: "url('/assets/branding/map-preview.jpg')",
                 }}
               >
                 <div className="absolute inset-0 bg-primary/20 backdrop-blur-[1px]"></div>
