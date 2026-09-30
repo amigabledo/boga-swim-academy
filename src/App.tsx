@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Storytelling } from './components/Storytelling';
@@ -10,10 +10,15 @@ import { TrustSafety } from './components/TrustSafety';
 import { EditorialGallery } from './components/EditorialGallery';
 import { LocationSection } from './components/LocationSection';
 import { TestimonialsPlaceholder } from './components/TestimonialsPlaceholder';
+import { RegistrationForm } from './components/RegistrationForm';
 import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
+import { TermsOfServiceModal } from './components/TermsOfServiceModal';
+import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
 
 export const App: React.FC = () => {
+  const [showTerms, setShowTerms] = useState(false);
+  const [showPrivacy, setShowPrivacy] = useState(false);
   useEffect(() => {
     const dismissPreloader = () => {
       document.documentElement.classList.add('fonts-loaded');
@@ -38,6 +43,18 @@ export const App: React.FC = () => {
     } else {
       setTimeout(dismissPreloader, 350);
     }
+    const handleHash = () => {
+      const hash = window.location.hash;
+      if (hash === '#terminos') {
+        setShowTerms(true);
+      } else if (hash === '#privacidad') {
+        setShowPrivacy(true);
+      }
+    };
+
+    handleHash();
+    window.addEventListener('hashchange', handleHash);
+    return () => window.removeEventListener('hashchange', handleHash);
   }, []);
 
   return (
@@ -78,13 +95,39 @@ export const App: React.FC = () => {
           {/* Comunidad y testimonios de familias */}
           <TestimonialsPlaceholder />
 
+          {/* Formulario de preinscripción oficial */}
+          <RegistrationForm />
+
           {/* Banner final de conversión */}
           <FinalCTA />
         </div>
       </main>
 
       {/* Pie de página institucional */}
-      <Footer />
+      <Footer
+        onOpenTerms={() => setShowTerms(true)}
+        onOpenPrivacy={() => setShowPrivacy(true)}
+      />
+
+      {/* Modales legales conforme a la legislación de República Dominicana */}
+      <TermsOfServiceModal
+        isOpen={showTerms}
+        onClose={() => {
+          setShowTerms(false);
+          if (window.location.hash === '#terminos') {
+            history.replaceState(null, '', window.location.pathname);
+          }
+        }}
+      />
+      <PrivacyPolicyModal
+        isOpen={showPrivacy}
+        onClose={() => {
+          setShowPrivacy(false);
+          if (window.location.hash === '#privacidad') {
+            history.replaceState(null, '', window.location.pathname);
+          }
+        }}
+      />
     </div>
   );
 };

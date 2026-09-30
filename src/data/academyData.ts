@@ -3,7 +3,7 @@ import { Program, MonthlyPrinciple, Recognition, GalleryItem } from '../types';
 export const ACADEMY_INFO = {
   name: 'Boga Swim Academy',
   tagline: 'Boga mar adentro',
-  subheading: 'Natación que forma habilidades, carácter y propósito',
+  subheading: 'Natación que desarrolla habilidades, forma carácter y despierta propósito',
   phone: '849-879-1012',
   whatsappRaw: '18498791012',
   address: 'Calle 10 de Arroyo Bonito de Manoguayabo #16, Santo Domingo Oeste, República Dominicana',

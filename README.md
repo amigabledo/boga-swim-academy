@@ -101,6 +101,17 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Implementación de preloader inicial institucional con logotipo de Boga Swim Academy, halo pulsante y anillo giratorio en colores náuticos oficiales (`#124285`, `#00AEEF`, `#FBB034`).
   * Protección total contra visualización de texto crudo en iconos (`verified_user`, `groups`, etc.) mediante ocultamiento inteligente hasta que `document.fonts.ready` confirma la disponibilidad de los glifos vectoriales.
   * Transición de salida suave con desvanecimiento de opacidad (`0.4s`) que revela la interfaz totalmente renderizada y sin saltos de diseño.
+* **Formulario de inscripción oficial conectado con Resend:**
+  * Implementación del componente `RegistrationForm.tsx` en `#formulario` con las 10 preguntas oficiales extraídas del Google Form de la academia.
+  * Despacho automático de respuestas por correo electrónico mediante Cloudflare Pages Function en `/functions/api/send-registration.ts` utilizando la API de Resend (`RESEND_API_KEY`).
+  * Plantilla HTML de correo electrónico con diseño corporativo oficial, desglose ordenado de datos del tutor y alumno, historial de salud y botón directo para abrir conversación en WhatsApp con el solicitante.
+  * Botón de confirmación directa a WhatsApp (`849-879-1012`) y enlace alternativo al formato original de Google Forms.
+* **Términos de servicio y política de privacidad (República Dominicana):**
+  * Creación de `TermsOfServiceModal.tsx` regulado conforme a la Ley No. 358-05 (Protección de los Derechos del Consumidor), Ley No. 126-02 (Comercio Electrónico) y tribunales de la República Dominicana.
+  * Creación de `PrivacyPolicyModal.tsx` con estricto apego a la Ley No. 172-13 sobre Protección de Datos de Carácter Personal de la República Dominicana, detallando derechos ARCO y confidencialidad total sin cesión a terceros.
+  * Integración en el pie de página (`Footer.tsx`) con navegación accesible vía modales y soporte directo para enlaces `#terminos` y `#privacidad`.
+* **Refinamiento de lema principal en la portada (Hero):**
+  * Actualización del titular de portada y subtítulo institucional a: *«Natación que desarrolla habilidades, forma carácter y despierta propósito.»*
 
 ---
 

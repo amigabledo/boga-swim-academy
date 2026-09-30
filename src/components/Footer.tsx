@@ -1,6 +1,11 @@
 import React from 'react';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onOpenTerms?: () => void;
+  onOpenPrivacy?: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpenTerms, onOpenPrivacy }) => {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -175,12 +180,18 @@ export const Footer: React.FC = () => {
         <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-surface-container-highest/60 text-center sm:text-left">
           <p>© {currentYear} Boga Swim Academy. Todos los derechos reservados. Excelencia en natación con propósito.</p>
           <div className="flex items-center gap-4 justify-center">
-            <a className="hover:text-surface-container-lowest transition-colors" href="#">
+            <button
+              onClick={onOpenTerms}
+              className="hover:text-surface-container-lowest transition-colors text-xs focus:outline-none underline-offset-2 hover:underline cursor-pointer"
+            >
               Términos de servicio
-            </a>
-            <a className="hover:text-surface-container-lowest transition-colors" href="#">
+            </button>
+            <button
+              onClick={onOpenPrivacy}
+              className="hover:text-surface-container-lowest transition-colors text-xs focus:outline-none underline-offset-2 hover:underline cursor-pointer"
+            >
               Política de privacidad
-            </a>
+            </button>
           </div>
         </div>
       </div>

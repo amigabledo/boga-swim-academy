@@ -22,9 +22,9 @@ export const Hero: React.FC = () => {
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight leading-[1.15] sm:leading-[1.12]">
-              Natación que forma <span className="text-secondary">habilidades</span>, carácter y{' '}
+              Natación que <span className="text-secondary">desarrolla habilidades</span>, forma carácter y{' '}
               <span className="relative inline-block text-primary">
-                propósito
+                despierta propósito
                 <span className="absolute -bottom-1 left-0 w-full h-2 bg-sun-amber/35 -rotate-1 rounded-full"></span>
               </span>
               .
