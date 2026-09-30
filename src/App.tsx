@@ -10,15 +10,32 @@ import { TrustSafety } from './components/TrustSafety';
 import { EditorialGallery } from './components/EditorialGallery';
 import { LocationSection } from './components/LocationSection';
 import { TestimonialsPlaceholder } from './components/TestimonialsPlaceholder';
-import { RegistrationForm } from './components/RegistrationForm';
 import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
 import { TermsOfServiceModal } from './components/TermsOfServiceModal';
 import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
+import { RegistrationPage } from './components/RegistrationPage';
+
+const normalizePath = (pathname: string): string => {
+  const clean = pathname.toLowerCase().replace(/\/+$/, '');
+  return clean === '' ? '/' : clean;
+};
 
 export const App: React.FC = () => {
   const [showTerms, setShowTerms] = useState(false);
   const [showPrivacy, setShowPrivacy] = useState(false);
+  const [currentPath, setCurrentPath] = useState<string>(() => {
+    if (typeof window === 'undefined') return '/';
+    return normalizePath(window.location.pathname);
+  });
+
+  const navigateTo = (path: string) => {
+    window.history.pushState(null, '', path);
+    const normalized = normalizePath(path.split('#')[0]);
+    setCurrentPath(normalized);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   useEffect(() => {
     const dismissPreloader = () => {
       document.documentElement.classList.add('fonts-loaded');
@@ -43,6 +60,7 @@ export const App: React.FC = () => {
     } else {
       setTimeout(dismissPreloader, 350);
     }
+
     const handleHash = () => {
       const hash = window.location.hash;
       if (hash === '#terminos') {
@@ -57,50 +75,107 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('hashchange', handleHash);
   }, []);
 
+  // Manejo de historial del navegador (botón atrás / adelante)
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Actualización de título según la ruta activa
+  useEffect(() => {
+    if (currentPath === '/inscripcion') {
+      document.title = 'Inscripción en línea | Boga Swim Academy';
+    } else {
+      document.title = 'Boga Swim Academy | Formación acuática y valores';
+    }
+  }, [currentPath]);
+
+  // Intercepción global de enlaces internos para navegación fluida SPA
+  useEffect(() => {
+    const handleGlobalClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement).closest('a');
+      if (!target) return;
+      const href = target.getAttribute('href');
+      if (!href) return;
+
+      // Ignorar enlaces externos, tel y mailto
+      if (href.startsWith('http://') || href.startsWith('https://') || href.startsWith('tel:') || href.startsWith('mailto:')) {
+        return;
+      }
+
+      if (href === '/inscripcion' || href === '/inscripcion/') {
+        e.preventDefault();
+        navigateTo('/inscripcion');
+      } else if (href === '/' || href === '') {
+        e.preventDefault();
+        navigateTo('/');
+      } else if (href.startsWith('/#') || (href.startsWith('#') && currentPath !== '/')) {
+        e.preventDefault();
+        const hash = href.includes('#') ? href.substring(href.indexOf('#')) : '';
+        navigateTo('/' + hash);
+        if (hash) {
+          setTimeout(() => {
+            const el = document.querySelector(hash);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 150);
+        }
+      }
+    };
+
+    document.addEventListener('click', handleGlobalClick);
+    return () => document.removeEventListener('click', handleGlobalClick);
+  }, [currentPath]);
+
+  const isRegistration = currentPath === '/inscripcion';
+
   return (
     <div className="bg-surface font-sans text-on-surface antialiased min-h-screen flex flex-col selection:bg-secondary-fixed selection:text-on-secondary-fixed">
       {/* Barra de navegación superior fija */}
-      <Navbar />
+      <Navbar isHome={!isRegistration} />
 
-      {/* Contenido principal */}
+      {/* Contenido principal según la ruta */}
       <main className="w-full pt-20 bg-surface flex-1">
-        <div className="flex flex-col w-full">
-          {/* Portada y llamado inicial */}
-          <Hero />
+        {isRegistration ? (
+          <RegistrationPage onBackToHome={() => navigateTo('/')} />
+        ) : (
+          <div className="flex flex-col w-full">
+            {/* Portada y llamado inicial */}
+            <Hero />
 
-          {/* Filosofía e identidad */}
-          <Storytelling />
+            {/* Filosofía e identidad */}
+            <Storytelling />
 
-          {/* Programas formativos por edad con selector interactivo */}
-          <ProgramsExperience />
+            {/* Programas formativos por edad con selector interactivo */}
+            <ProgramsExperience />
 
-          {/* Metodología y estructura académica */}
-          <Methodology />
+            {/* Metodología y estructura académica */}
+            <Methodology />
 
-          {/* Formación de carácter: 10 principios bíblicos mensuales dinámicos */}
-          <PrinciplesSection />
+            {/* Formación de carácter: 10 principios bíblicos mensuales dinámicos */}
+            <PrinciplesSection />
 
-          {/* Reconocimientos oficiales y mérito */}
-          <Recognitions />
+            {/* Reconocimientos oficiales y mérito */}
+            <Recognitions />
 
-          {/* Seguridad y cuidado integral para los padres */}
-          <TrustSafety />
+            {/* Seguridad y cuidado integral para los padres */}
+            <TrustSafety />
 
-          {/* Galería viva en mosaico moderno */}
-          <EditorialGallery />
+            {/* Galería viva en mosaico moderno */}
+            <EditorialGallery />
 
-          {/* Sede e instalaciones en Santo Domingo Oeste */}
-          <LocationSection />
+            {/* Sede e instalaciones en Santo Domingo Oeste */}
+            <LocationSection />
 
-          {/* Comunidad y testimonios de familias */}
-          <TestimonialsPlaceholder />
+            {/* Comunidad y testimonios de familias */}
+            <TestimonialsPlaceholder />
 
-          {/* Formulario de preinscripción oficial */}
-          <RegistrationForm />
-
-          {/* Banner final de conversión */}
-          <FinalCTA />
-        </div>
+            {/* Banner final de conversión */}
+            <FinalCTA />
+          </div>
+        )}
       </main>
 
       {/* Pie de página institucional */}

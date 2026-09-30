@@ -154,12 +154,14 @@ export const RegistrationForm: React.FC = () => {
             <span className="text-xs font-bold text-secondary tracking-normal block mb-1">
               Admisiones e inscripciones
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-primary tracking-tight mb-2">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-primary tracking-tight mb-3">
               Formulario de inscripción
             </h2>
-            <p className="text-xs sm:text-sm lg:text-base text-on-surface-variant leading-relaxed">
-              ¡Bienvenido a Boga Swim Academy! Completa este formulario para inscribirte en nuestras clases de natación. Recopilamos los datos esenciales para ofrecerte una experiencia segura y adaptada al nivel de tu hijo.
-            </p>
+            <div className="space-y-1.5 text-xs sm:text-sm lg:text-base text-on-surface-variant leading-relaxed">
+              <p className="font-semibold text-primary">¡Bienvenido a Boga Swim Academy!</p>
+              <p>Completa este formulario para inscribirte en nuestras clases de natación.</p>
+              <p>Recopilamos los datos esenciales para ofrecerte una experiencia segura y adaptada al nivel de tu hijo.</p>
+            </div>
           </div>
         </ScrollReveal>
 
@@ -439,16 +441,11 @@ export const RegistrationForm: React.FC = () => {
                 </div>
 
                 {/* Botón de envío */}
-                <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
-                  <a
-                    href="https://forms.gle/TQS48XhtSCAqBxWr5"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1"
-                  >
-                    <span className="material-symbols-outlined text-[16px]">open_in_new</span>
-                    <span>Abrir formato original de Google Forms</span>
-                  </a>
+                <div className="pt-3 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
+                  <div className="flex items-center gap-2 text-xs text-on-surface-variant">
+                    <span className="material-symbols-outlined text-[18px] text-aquatic-emerald">verified_user</span>
+                    <span>Tus datos se procesan de forma privada y segura</span>
+                  </div>
 
                   <button
                     type="submit"

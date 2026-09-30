@@ -29,7 +29,7 @@ export const PROGRAMS_DATA: Program[] = [
     ages: '1 a 3 años',
     mascot: 'Foca',
     mascotImage: '/assets/programs/mekaddesh-silhouette.png',
-    realPhoto: '/assets/gallery/baby-coach-shoulder.jpg',
+    realPhoto: '/assets/gallery/program-mekaddesh.jpg',
     shortDescription: 'Adaptación al medio acuático mediante actividades lúdicas, transmitiendo ternura, calma y máxima seguridad.',
     fullDescription: 'En este primer grupo guiamos al bebé o infante a familiarizarse de forma positiva con el agua. El acompañamiento constante permite superar el miedo natural, estimulando su bienestar físico y emocional a través del juego y el afecto.',
     skills: [

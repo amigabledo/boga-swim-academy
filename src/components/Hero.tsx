@@ -3,7 +3,7 @@ import React from 'react';
 export const Hero: React.FC = () => {
   const whatsappUrl =
     'https://wa.me/18498791012?text=' +
-    encodeURIComponent('Hola, deseo solicitar información e inscribirme en Boga Swim Academy');
+    encodeURIComponent('Hola, quiero información sobre las clases de natación en Boga Swim Academy.');
 
   return (
     <section
@@ -37,21 +37,30 @@ export const Hero: React.FC = () => {
             {/* Botones de acción directa con comportamiento adaptativo móvil */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1 w-full sm:w-auto">
               <a
+                href="/inscripcion"
+                className="inline-flex items-center justify-center gap-2 bg-sun-amber hover:bg-tertiary-fixed-dim text-tertiary font-bold text-sm px-6 py-3.5 rounded-full shadow-[0_4px_14px_rgba(245,158,11,0.25)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 text-center"
+              >
+                <span className="material-symbols-outlined text-[20px]">how_to_reg</span>
+                <span>Quiero inscribirme</span>
+              </a>
+
+              <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-sun-amber hover:bg-tertiary-fixed-dim text-tertiary font-bold text-sm px-6 py-3.5 rounded-full shadow-[0_4px_14px_rgba(245,158,11,0.25)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 text-center"
+                className="inline-flex items-center justify-center gap-2 bg-surface-container-lowest hover:bg-surface-container-low text-primary font-semibold text-sm px-5 py-3.5 rounded-full border border-slate-200/80 shadow-sm transition-all duration-200 text-center"
               >
-                <span className="material-symbols-outlined text-[20px]">chat</span>
-                <span>Quiero información e inscripción</span>
+                <span className="material-symbols-outlined text-[20px] text-aquatic-emerald">chat</span>
+                <span>Quiero información</span>
               </a>
 
               <a
                 href="tel:+18498791012"
-                className="inline-flex items-center justify-center gap-2 bg-surface-container-lowest hover:bg-surface-container-low text-primary font-semibold text-sm px-5 py-3.5 rounded-full border border-slate-200/80 shadow-sm transition-all duration-200 text-center"
+                className="inline-flex items-center justify-center gap-2 bg-surface-container-lowest hover:bg-surface-container-low text-primary font-semibold text-sm px-4 py-3.5 rounded-full border border-slate-200/80 shadow-sm transition-all duration-200 text-center"
+                aria-label="Llamar al teléfono 849-879-1012"
               >
                 <span className="material-symbols-outlined text-[20px] text-secondary">call</span>
-                <span>Llamar al 849-879-1012</span>
+                <span className="hidden xl:inline">849-879-1012</span>
               </a>
             </div>
 

@@ -112,6 +112,13 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Integración en el pie de página (`Footer.tsx`) con navegación accesible vía modales y soporte directo para enlaces `#terminos` y `#privacidad`.
 * **Refinamiento de lema principal en la portada (Hero):**
   * Actualización del titular de portada y subtítulo institucional a: *«Natación que desarrolla habilidades, forma carácter y despierta propósito.»*
+* **Página dedicada de inscripción (`/inscripcion`), separación de llamados a la acción y ampliación de galería:**
+  * Creación de la página dedicada de inscripción en `/inscripcion` (`RegistrationPage.tsx`), con barra de retorno a la portada, soporte completo para refresco y acceso directo mediante regla SPA en `_redirects`.
+  * Separación funcional de llamados a la acción (CTAs) en toda la plataforma: «Quiero información» conduce directamente a WhatsApp oficial con mensaje prellenado, mientras que «Quiero inscribirme» conduce al formulario nativo en `/inscripcion`.
+  * Actualización del encabezado del formulario de inscripción a tres líneas estructuradas («¡Bienvenido a Boga Swim Academy!», «Completa este formulario para inscribirte en nuestras clases de natación.» y «Recopilamos los datos esenciales para ofrecerte una experiencia segura y adaptada al nivel de tu hijo.»).
+  * Retiro del enlace externo hacia Google Forms, consolidando la experiencia y la captura de datos en el entorno protegido de la plataforma.
+  * Sustitución de fotografías solicitadas de Google Drive en filosofía (`storytelling-right.jpg`), programa Mekaddesh (`program-mekaddesh.jpg`) e imagen #13 de galería (`gallery-panorama-left.jpg`).
+  * Ampliación del mosaico editorial a 12 fotografías auténticas (`gallery-extra-1.jpg` a `gallery-extra-6.jpg`), optimizadas en compresión progresiva y alojadas localmente con formato bento responsive.
 
 ---
 

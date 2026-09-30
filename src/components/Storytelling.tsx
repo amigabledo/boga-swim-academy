@@ -45,7 +45,7 @@ export const Storytelling: React.FC = () => {
                 <img
                   alt="Acompañamiento seguro y afectivo en el agua"
                   className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
-                  src="/assets/gallery/coach-baby-learning.jpg"
+                  src="/assets/gallery/storytelling-right.jpg"
                   width={600}
                   height={800}
                   loading="lazy"

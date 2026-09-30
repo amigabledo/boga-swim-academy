@@ -36,7 +36,7 @@ const programs: ProgramDetail[] = [
       'Flotación ventral y dorsal guiada',
       'Posturas corporales y seguridad acuática',
     ],
-    image: '/assets/gallery/baby-coach-shoulder.jpg',
+    image: '/assets/gallery/program-mekaddesh.jpg',
     imageAlt: 'Bebé con coach en Boga Swim Academy',
     tagLeft: 'Estimulación temprana',
     tagRight: '100% personalizada',

@@ -4,12 +4,12 @@ import { ScrollReveal } from './ScrollReveal';
 export const FinalCTA: React.FC = () => {
   const whatsappUrl =
     'https://wa.me/18498791012?text=' +
-    encodeURIComponent('Hola, deseo solicitar información e inscribirme en Boga Swim Academy');
+    encodeURIComponent('Hola, quiero información sobre las clases de natación en Boga Swim Academy.');
 
   return (
     <section
       className="w-full py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-primary via-primary-container to-secondary text-surface-bright relative overflow-hidden"
-      id="inscripcion"
+      id="admisiones"
     >
       <div className="absolute inset-0 opacity-10 pointer-events-none">
         <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
@@ -36,16 +36,24 @@ export const FinalCTA: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
             <a
               className="inline-flex items-center justify-center gap-2 bg-sun-amber hover:bg-tertiary-fixed-dim text-tertiary font-bold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-xl hover:scale-105 transition-all duration-200 text-center"
-              href={whatsappUrl}
-              rel="noopener noreferrer"
-              target="_blank"
+              href="/inscripcion"
             >
-              <span className="material-symbols-outlined text-[20px] sm:text-[22px]">chat</span>
-              <span>Quiero información e inscripción</span>
+              <span className="material-symbols-outlined text-[20px] sm:text-[22px]">how_to_reg</span>
+              <span>Quiero inscribirme</span>
             </a>
 
             <a
               className="inline-flex items-center justify-center gap-2 bg-surface-container-lowest/20 hover:bg-surface-container-lowest/30 text-surface-bright font-semibold text-sm sm:text-base px-6 py-3.5 rounded-full transition-all border border-white/20 text-center"
+              href={whatsappUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <span className="material-symbols-outlined text-[20px] sm:text-[22px] text-sun-amber">chat</span>
+              <span>Quiero información</span>
+            </a>
+
+            <a
+              className="inline-flex items-center justify-center gap-2 bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 text-surface-bright font-semibold text-sm sm:text-base px-5 py-3.5 rounded-full transition-all border border-white/10 text-center"
               href="tel:+18498791012"
             >
               <span className="material-symbols-outlined text-[18px] sm:text-[20px]">call</span>
