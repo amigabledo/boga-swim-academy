@@ -278,10 +278,10 @@ export const EDITORIAL_GALLERY: GalleryItem[] = [
     aspect: 'aspect-[3/4]',
   },
   {
-    id: 'kids-boga-prayer',
-    title: 'Formación en valores y carácter en cada clase',
-    category: 'Valores y propósito',
-    image: '/assets/gallery/kids-boga-prayer.jpg',
+    id: 'child-floating-backstroke',
+    title: 'Confianza y alegría en la flotación de espaldas',
+    category: 'Destrezas motrices',
+    image: '/assets/gallery/child-floating-backstroke.jpg',
     aspect: 'aspect-[16/9]',
   },
   {
