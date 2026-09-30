@@ -87,19 +87,29 @@ export const LocationSection: React.FC = () => {
             </div>
           </ScrollReveal>
 
-          {/* Sección de mapa visual */}
-          <ScrollReveal delay={200} className="lg:col-span-7 h-full">
+          {/* Sección de mapa visual optimizada para scroll suave sin lagueo */}
+          <ScrollReveal delay={200} className="lg:col-span-7 h-full transform-gpu">
             <div className="bg-surface-container-lowest border border-slate-100 rounded-2xl sm:rounded-3xl p-2.5 sm:p-3 shadow-sm flex flex-col justify-between overflow-hidden h-full">
-              <div
-                className="w-full h-64 sm:h-80 lg:h-full min-h-[260px] sm:min-h-[320px] rounded-xl sm:rounded-2xl bg-cover bg-center relative flex items-center justify-center shadow-inner overflow-hidden bg-slate-200"
-                style={{
-                  backgroundImage: "url('/assets/branding/map-preview.jpg')",
-                }}
+              <a
+                href={googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Abrir ubicación de Boga Swim Academy en Google Maps"
+                className="w-full h-64 sm:h-80 lg:h-full min-h-[260px] sm:min-h-[320px] rounded-xl sm:rounded-2xl relative flex items-center justify-center shadow-inner overflow-hidden bg-slate-200 group cursor-pointer"
               >
-                <div className="absolute inset-0 bg-primary/20 backdrop-blur-[1px]"></div>
+                <img
+                  src="/assets/branding/map-preview.jpg"
+                  alt="Mapa de ubicación de Boga Swim Academy en Arroyo Bonito de Manoguayabo"
+                  className="w-full h-full object-cover object-center absolute inset-0 transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
+                  width={600}
+                  height={400}
+                />
+                <div className="absolute inset-0 bg-primary/15 transition-colors group-hover:bg-primary/10"></div>
 
-                {/* Pin flotante adaptativo */}
-                <div className="relative bg-surface-container-lowest/95 backdrop-blur-md border border-white/60 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl shadow-xl flex items-center gap-3 sm:gap-3.5 max-w-xs mx-4">
+                {/* Pin flotante adaptativo con renderizado nativo sin filtros pesados */}
+                <div className="relative bg-surface-container-lowest border border-slate-200/90 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl shadow-xl flex items-center gap-3 sm:gap-3.5 max-w-xs mx-4 transition-transform group-hover:scale-[1.02]">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-sun-amber text-tertiary flex items-center justify-center shrink-0">
                     <span className="material-symbols-outlined text-[18px] sm:text-[20px]">location_on</span>
                   </div>
@@ -111,7 +121,7 @@ export const LocationSection: React.FC = () => {
                     </span>
                   </div>
                 </div>
-              </div>
+              </a>
             </div>
           </ScrollReveal>
         </div>

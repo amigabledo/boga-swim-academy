@@ -53,15 +53,6 @@ export const Hero: React.FC = () => {
                 <span className="material-symbols-outlined text-[20px] text-aquatic-emerald">chat</span>
                 <span>Quiero información</span>
               </a>
-
-              <a
-                href="tel:+18498791012"
-                className="inline-flex items-center justify-center gap-2 bg-surface-container-lowest hover:bg-surface-container-low text-primary font-semibold text-sm px-4 py-3.5 rounded-full border border-slate-200/80 shadow-sm transition-all duration-200 text-center"
-                aria-label="Llamar al teléfono 849-879-1012"
-              >
-                <span className="material-symbols-outlined text-[20px] text-secondary">call</span>
-                <span className="hidden xl:inline">849-879-1012</span>
-              </a>
             </div>
 
             {/* Insignias de confianza */}

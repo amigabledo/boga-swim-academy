@@ -119,6 +119,9 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Retiro del enlace externo hacia Google Forms, consolidando la experiencia y la captura de datos en el entorno protegido de la plataforma.
   * Actualización fotográfica en la galería viva: sustitución de la imagen en la fila 4 por la fotografía oficial de Google Drive (`child-floating-backstroke.jpg`) donde un alumno disfruta de la técnica de flotación de espaldas con flotador tubular y apoyo del instructor, acompañada de la leyenda en tipo oración «Confianza y alegría en la flotación de espaldas».
   * Verificación de singularidad: las 12 fotografías del mosaico editorial son 100% únicas, aprobadas y auténticas de la academia, sin duplicados ni material no autorizado.
+* **Depuración de acciones en cabecera y fluidez de desplazamiento en mapa:**
+  * Retiro del botón de llamada telefónica del encabezado Hero, manteniendo la jerarquía limpia con los dos botones de acción esenciales: «Quiero inscribirme» (formulario oficial) y «Quiero información» (WhatsApp).
+  * Optimización de rendimiento en la sección de ubicación (`LocationSection.tsx`): eliminación de filtros CSS de desenfoque (`backdrop-blur`) en el contenedor del mapa y tarjeta de pin, sustitución del fondo CSS por una etiqueta de imagen nativa con decodificación asíncrona (`decoding="async"`, `loading="lazy"`), aceleración por hardware con `transform-gpu` y enlace interactivo a Google Maps, erradicando por completo el lagueo y saltos de fotogramas durante el scroll en dispositivos móviles.
 
 ---
 
