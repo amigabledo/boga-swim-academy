@@ -119,6 +119,7 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Retiro del enlace externo hacia Google Forms, consolidando la experiencia y la captura de datos en el entorno protegido de la plataforma.
   * Sustitución de fotografías solicitadas de Google Drive en filosofía (`storytelling-right.jpg`), programa Mekaddesh (`program-mekaddesh.jpg`) e imagen #13 de galería (`gallery-panorama-left.jpg`).
   * Ampliación del mosaico editorial a 12 fotografías auténticas (`gallery-extra-1.jpg` a `gallery-extra-6.jpg`), optimizadas en compresión progresiva y alojadas localmente con formato bento responsive.
+  * Desduplicación en la galería viva: sustitución de la imagen repetida en «Trabajo en equipo y superación continua» por la fotografía panorámica de círculo de coaching e instrucción al borde de la piscina (`coach-students-circle.jpg`), garantizando que las 12 fotos del mosaico sean 100% únicas y auténticas.
 
 ---
 

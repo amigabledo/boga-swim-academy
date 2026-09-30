@@ -186,7 +186,7 @@ export const EditorialGallery: React.FC = () => {
               <img
                 alt="Entrenamiento dinámico y trabajo en equipo"
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                src="/assets/gallery/gallery-extra-2.jpg"
+                src="/assets/gallery/coach-students-circle.jpg"
                 width={800}
                 height={450}
                 loading="lazy"
