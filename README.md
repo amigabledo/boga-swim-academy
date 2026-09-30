@@ -118,8 +118,8 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Actualización del encabezado del formulario de inscripción a tres líneas estructuradas («¡Bienvenido a Boga Swim Academy!», «Completa este formulario para inscribirte en nuestras clases de natación.» y «Recopilamos los datos esenciales para ofrecerte una experiencia segura y adaptada al nivel de tu hijo.»).
   * Retiro del enlace externo hacia Google Forms, consolidando la experiencia y la captura de datos en el entorno protegido de la plataforma.
   * Sustitución de fotografías solicitadas de Google Drive en filosofía (`storytelling-right.jpg`), programa Mekaddesh (`program-mekaddesh.jpg`) e imagen #13 de galería (`gallery-panorama-left.jpg`).
-  * Ampliación del mosaico editorial a 12 fotografías auténticas (`gallery-extra-1.jpg` a `gallery-extra-6.jpg`), optimizadas en compresión progresiva y alojadas localmente con formato bento responsive.
-  * Desduplicación en la galería viva: sustitución de la imagen repetida en «Trabajo en equipo y superación continua» por la fotografía panorámica de círculo de coaching e instrucción al borde de la piscina (`coach-students-circle.jpg`), garantizando que las 12 fotos del mosaico sean 100% únicas y auténticas.
+  * Reemplazo definitivo de fotografía en la galería viva: eliminación total de la foto del círculo de coaching en el suelo solicitada a cambiar por el cliente, e incorporación de la fotografía auténtica de alumnas orando con sus camisetas oficiales de Boga Swim Academy (`kids-boga-prayer.jpg`), con la leyenda «Formación en valores y carácter en cada clase».
+  * Verificación de singularidad: las 12 fotografías del mosaico editorial son 100% únicas, aprobadas y auténticas de la academia, sin duplicados ni material no autorizado.
 
 ---
 

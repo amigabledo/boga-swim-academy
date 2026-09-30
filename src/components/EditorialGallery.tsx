@@ -184,9 +184,9 @@ export const EditorialGallery: React.FC = () => {
           <ScrollReveal delay={550} className="col-span-2">
             <div className="relative aspect-[16/9] rounded-xl sm:rounded-2xl overflow-hidden shadow-sm border border-slate-100 group transition-all duration-300 hover:shadow-md">
               <img
-                alt="Entrenamiento dinámico y trabajo en equipo"
+                alt="Alumnas de Boga preparándose y orando antes de su clase de natación"
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                src="/assets/gallery/coach-students-circle.jpg"
+                src="/assets/gallery/kids-boga-prayer.jpg"
                 width={800}
                 height={450}
                 loading="lazy"
@@ -194,7 +194,7 @@ export const EditorialGallery: React.FC = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent"></div>
               <span className="absolute bottom-2.5 sm:bottom-3 left-3 sm:left-4 text-xs font-semibold text-surface-bright">
-                Trabajo en equipo y superación continua
+                Formación en valores y carácter en cada clase
               </span>
             </div>
           </ScrollReveal>

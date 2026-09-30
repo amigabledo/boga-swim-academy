@@ -278,11 +278,11 @@ export const EDITORIAL_GALLERY: GalleryItem[] = [
     aspect: 'aspect-[3/4]',
   },
   {
-    id: 'coach-students-circle',
-    title: 'Instrucción atenta y retroalimentación pedagógica',
-    category: 'Docencia con propósito',
-    image: '/assets/gallery/coach-students-circle.jpg',
-    aspect: 'aspect-[3/4]',
+    id: 'kids-boga-prayer',
+    title: 'Formación en valores y carácter en cada clase',
+    category: 'Valores y propósito',
+    image: '/assets/gallery/kids-boga-prayer.jpg',
+    aspect: 'aspect-[16/9]',
   },
   {
     id: 'toddler-girl-kickboard',
