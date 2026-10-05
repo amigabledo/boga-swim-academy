@@ -42,7 +42,9 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
     const apiKey = env.RESEND_API_KEY;
     const recipientEmail = env.ACADEMY_NOTIFICATION_EMAIL || 'bogaswimacademy@gmail.com';
-    const sheetsWebhookUrl = env.GOOGLE_SHEETS_WEBHOOK_URL;
+    const sheetsWebhookUrl =
+      env.GOOGLE_SHEETS_WEBHOOK_URL ||
+      'https://script.google.com/macros/s/AKfycbzSsHQN5vXQBYLJDKY3lVpeLa6WqNBE93MqACws5i4tQ7BLAihAA2leSYru6KrCxL1h/exec';
 
     let sheetsSuccess = false;
     let sheetsError: string | null = null;
