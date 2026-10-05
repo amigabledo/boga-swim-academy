@@ -1,20 +1,10 @@
 /**
  * Script de integración de Google Sheets para Boga Swim Academy
  * 
- * Instrucciones de instalación:
- * 1. Crea una hoja de cálculo en blanco en Google Sheets (ejemplo: "Inscripciones — Boga Swim Academy").
- * 2. En el menú superior, ve a: Extensiones > Apps Script.
- * 3. Borra todo el código que aparezca y pega este archivo completo.
- * 4. Haz clic en "Guardar" (icono de disquete).
- * 5. Haz clic en el botón azul superior: "Implementar" > "Nueva implementación".
- * 6. En el engranaje (tipo de implementación), selecciona: "Aplicación web".
- * 7. Configura exactamente:
- *    - Descripción: "Webhook de inscripciones Boga Swim Academy"
- *    - Ejecutar como: "Yo" (tu cuenta de Google)
- *    - Quién tiene acceso: "Cualquier persona" (Anyone)
- * 8. Haz clic en "Implementar", autoriza los permisos con tu cuenta de Google.
- * 9. Copia la "URL de la aplicación web" (termina en /exec) y pégala en las variables de entorno de Cloudflare Pages:
- *    GOOGLE_SHEETS_WEBHOOK_URL
+ * Funciones incluidas:
+ * 1. doPost(e): Webhook que recibe y añade cada registro automáticamente desde la web.
+ * 2. limpiarYFormatearHoja(): Función de 1 clic para borrar registros de prueba y ensanchar
+ *    todas las columnas de modo que todos los títulos se lean completos y sin cortes.
  */
 
 function doPost(e) {
@@ -28,30 +18,7 @@ function doPost(e) {
 
     // 1. Si la hoja está completamente vacía, crear cabeceras profesionales oficiales
     if (sheet.getLastRow() === 0) {
-      var headers = [
-        "Marca temporal",
-        "Tutor (padre/madre)",
-        "WhatsApp de contacto",
-        "Alumno(a)",
-        "Edad",
-        "Fecha de nacimiento",
-        "Talla de uniforme",
-        "¿Primera vez en natación?",
-        "¿Condición médica?",
-        "Detalle de condición médica",
-        "Canal de procedencia"
-      ];
-      
-      sheet.appendRow(headers);
-      
-      var headerRange = sheet.getRange(1, 1, 1, headers.length);
-      headerRange.setBackground("#124285"); // Azul primario Boga
-      headerRange.setFontColor("#FFFFFF");
-      headerRange.setFontWeight("bold");
-      headerRange.setHorizontalAlignment("center");
-      headerRange.setVerticalAlignment("middle");
-      sheet.setRowHeight(1, 38);
-      sheet.setFrozenRows(1);
+      configurarCabecerasYAnchos(sheet);
     }
 
     // 2. Parsear los datos recibidos del formulario
@@ -85,12 +52,8 @@ function doPost(e) {
     var lastRow = sheet.getLastRow();
     var newRowRange = sheet.getRange(lastRow, 1, 1, row.length);
     newRowRange.setVerticalAlignment("middle");
-    sheet.setRowHeight(lastRow, 28);
-
-    // Ajustar columnas automáticamente para legibilidad óptima
-    for (var col = 1; col <= 11; col++) {
-      sheet.autoResizeColumn(col);
-    }
+    newRowRange.setWrapStrategy(SpreadsheetApp.WrapStrategy.WRAP);
+    sheet.setRowHeight(lastRow, 32);
 
     return ContentService.createTextOutput(JSON.stringify({
       success: true,
@@ -109,25 +72,78 @@ function doPost(e) {
   }
 }
 
-// Función para probar localmente desde el editor de Apps Script
-function testScript() {
-  var dummyPayload = {
-    postData: {
-      contents: JSON.stringify({
-        parentName: "María Pérez",
-        whatsapp: "8095551234",
-        studentName: "Lucas Pérez",
-        age: "5 años",
-        birthDate: "2021-03-15",
-        uniformSize: "Talla 6",
-        isFirstTime: "Sí",
-        hasCondition: "No",
-        conditionDetails: "Ninguna",
-        referralSource: "Instagram"
-      })
-    }
-  };
+/**
+ * Función para aplicar formato oficial, títulos en azul corporativo y anchos generosos
+ */
+function configurarCabecerasYAnchos(sheet) {
+  var headers = [
+    "Marca temporal",
+    "Tutor (padre/madre)",
+    "WhatsApp de contacto",
+    "Alumno(a)",
+    "Edad",
+    "Fecha de nacimiento",
+    "Talla de uniforme",
+    "¿Primera vez en natación?",
+    "¿Condición médica?",
+    "Detalle de condición médica",
+    "Canal de procedencia"
+  ];
+  
+  var headerRange = sheet.getRange(1, 1, 1, headers.length);
+  headerRange.setValues([headers]);
+  headerRange.setBackground("#124285"); // Azul primario oficial Boga
+  headerRange.setFontColor("#FFFFFF");
+  headerRange.setFontWeight("bold");
+  headerRange.setHorizontalAlignment("center");
+  headerRange.setVerticalAlignment("middle");
+  headerRange.setWrapStrategy(SpreadsheetApp.WrapStrategy.WRAP); // Ajuste de texto para no cortar palabras
+  sheet.setRowHeight(1, 46);
+  sheet.setFrozenRows(1);
 
-  var res = doPost(dummyPayload);
-  Logger.log(res.getContent());
+  // Anchos generosos para que NINGÚN título quede cortado
+  var columnWidths = [170, 200, 175, 190, 100, 160, 145, 195, 185, 230, 190];
+  for (var i = 0; i < columnWidths.length; i++) {
+    sheet.setColumnWidth(i + 1, columnWidths[i]);
+  }
+}
+
+/**
+ * Función de mantenimiento de 1 clic:
+ * Borra las filas de prueba y ajusta automáticamente todos los anchos de columna
+ */
+function limpiarYFormatearHoja() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getActiveSheet();
+  
+  // 1. Eliminar filas de prueba (de la fila 2 en adelante)
+  var lastRow = sheet.getLastRow();
+  if (lastRow > 1) {
+    sheet.deleteRows(2, lastRow - 1);
+  }
+  
+  // 2. Reconfigurar cabeceras con formato impecable y anchos visibles
+  configurarCabecerasYAnchos(sheet);
+}
+
+/**
+ * Menú personalizado en Google Sheets
+ * Se muestra automáticamente en la barra superior al abrir la hoja de cálculo
+ */
+function onOpen() {
+  try {
+    SpreadsheetApp.getUi()
+      .createMenu("Boga Swim Academy")
+      .addItem("Ajustar anchos y formato de títulos", "ajustarTitulosMenu")
+      .addItem("Borrar registros de prueba y formatear", "limpiarYFormatearHoja")
+      .addToUi();
+  } catch (e) {
+    // Modo headless / webhook
+  }
+}
+
+function ajustarTitulosMenu() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getActiveSheet();
+  configurarCabecerasYAnchos(sheet);
 }
