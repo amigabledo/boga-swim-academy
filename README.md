@@ -122,6 +122,9 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
 * **Depuración de acciones en cabecera y fluidez de desplazamiento en mapa:**
   * Retiro del botón de llamada telefónica del encabezado Hero, manteniendo la jerarquía limpia con los dos botones de acción esenciales: «Quiero inscribirme» (formulario oficial) y «Quiero información» (WhatsApp).
   * Optimización de rendimiento en la sección de ubicación (`LocationSection.tsx`): eliminación de filtros CSS de desenfoque (`backdrop-blur`) en el contenedor del mapa y tarjeta de pin, sustitución del fondo CSS por una etiqueta de imagen nativa con decodificación asíncrona (`decoding="async"`, `loading="lazy"`), aceleración por hardware con `transform-gpu` y enlace interactivo a Google Maps, erradicando por completo el lagueo y saltos de fotogramas durante el scroll en dispositivos móviles.
+* **Integración con Google Sheets para captura de inscripciones en tiempo real:**
+  * Actualización de la función backend en Cloudflare Pages (`/functions/api/send-registration.ts`) para soportar despacho simultáneo a Google Sheets mediante la variable de entorno `GOOGLE_SHEETS_WEBHOOK_URL` y correo electrónico vía Resend (`RESEND_API_KEY`).
+  * Creación del script oficial de Google Apps Script (`scripts/google-sheets-script.js`) con control de concurrencia mediante `LockService`, autoformateo de cabeceras en azul institucional `#124285`, fijación de fila superior y registro de marca temporal con la zona horaria oficial de República Dominicana (`America/Santo_Domingo`).
 
 ---
 

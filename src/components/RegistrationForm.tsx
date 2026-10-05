@@ -115,9 +115,9 @@ export const RegistrationForm: React.FC = () => {
 
       const resData = await response.json();
       if (resData.success) {
-        setEmailStatusMessage('¡Formulario recibido y enviado al correo de admisiones!');
+        setEmailStatusMessage('¡Formulario recibido y registrado con éxito!');
       } else {
-        console.warn('Aviso de Resend:', resData.error);
+        console.warn('Aviso de backend:', resData.error);
         setEmailStatusMessage('Datos guardados localmente. Puedes confirmar directamente por WhatsApp.');
       }
     } catch (err) {
