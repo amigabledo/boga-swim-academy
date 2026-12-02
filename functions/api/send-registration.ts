@@ -143,7 +143,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                 </div>
               </div>
               <div class="footer">
-                Este mensaje fue enviado de forma automática desde el formulario oficial de inscripción en boga-swim-academy.pages.dev
+                Este mensaje fue enviado de forma automática desde el formulario oficial de inscripción en bogaswimacademy.com
               </div>
             </div>
           </body>

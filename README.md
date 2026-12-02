@@ -126,6 +126,10 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Actualización de la función backend en Cloudflare Pages (`/functions/api/send-registration.ts`) para soportar despacho simultáneo a Google Sheets y correo electrónico vía Resend (`RESEND_API_KEY`).
   * Creación y despliegue del script oficial de Google Apps Script (`scripts/google-sheets-script.js`) con control de concurrencia mediante `LockService`, autoformateo de cabeceras en azul institucional `#124285`, fijación de fila superior y registro de marca temporal con la zona horaria oficial de República Dominicana (`America/Santo_Domingo`).
   * Conexión y verificación exitosa del Webhook de producción (`AKfycbzSsHQN5vXQBYLJDKY3lVpeLa6WqNBE93MqACws5i4tQ7BLAihAA2leSYru6KrCxL1h`), confirmando recepción inmediata (HTTP 200) y registro en la hoja de cálculo.
+* **Migración a dominio propio `bogaswimacademy.com` en Cloudflare Pages:**
+  * Despliegue del proyecto en Cloudflare Pages bajo la cuenta oficial de Boga Swim Academy (`bogaswimacademy`), manteniendo la propiedad y facturación del dominio directamente en la cuenta de la academia.
+  * Vinculación nativa de los dominios personalizados `bogaswimacademy.com` y `www.bogaswimacademy.com` con registros DNS y certificados SSL automáticos.
+  * Actualización de URLs canónicas, metadatos Open Graph / Twitter, datos estructurados Schema.org, `sitemap.xml`, `robots.txt`, `security.txt` y plantilla de correo de inscripción desde `boga-swim-academy.pages.dev` hacia `https://bogaswimacademy.com`.
 
 ---
 
@@ -143,12 +147,12 @@ El flujo definitivo de despliegue para este proyecto sigue el estándar establec
 3. Registrar los cambios en el control de versiones:
    ```bash
    git add .
-   git commit -m "feat: integracion de rediseno oficial de Google Stitch y ciclo dinamico de valores"
+   git commit -m "chore: migrar URLs y despliegue a dominio propio bogaswimacademy.com"
    ```
 
-4. Desplegar directamente a Cloudflare Pages:
+4. Desplegar directamente a Cloudflare Pages (en la cuenta de Boga Swim Academy):
    ```bash
-   npx wrangler pages deploy dist --project-name=boga-swim-academy
+   npx wrangler pages deploy dist --project-name=bogaswimacademy
    ```
 
 ---
