@@ -1,0 +1,34 @@
+# Boga Swim Academy
+
+> Academia de natación cristiana ubicada en Santo Domingo Oeste, República Dominicana, que combina la enseñanza técnica progresiva de la natación con formación integral de carácter y principios bíblicos, inspirada en Lucas 5:4 («Boga mar adentro»).
+
+## Información institucional
+
+- **Sitio web oficial:** https://bogaswimacademy.com/
+- **Formulario oficial de inscripción:** https://bogaswimacademy.com/inscripcion
+- **Dirección:** Calle 10 de Arroyo Bonito de Manoguayabo #16, Santo Domingo Oeste, República Dominicana.
+- **Horarios de clases:** miércoles de 4:30 pm a 7:00 pm y sábados de 8:30 am a 2:00 pm.
+- **Temporada anual:** 10 meses al año (febrero a noviembre, 43 semanas), 1 hora semanal.
+- **WhatsApp y teléfono oficial:** +1-849-879-1012 (https://wa.me/18498791012)
+- **Correo electrónico:** bogaswimacademy@gmail.com
+- **Instagram:** https://instagram.com/bogaswimacademy
+
+## Programas formativos por edad
+
+- **Mekaddesh (1 a 3 años — etapa Descubrir):** adaptación al agua, locomoción asistida, flotación básica y juegos de afecto.
+- **Hidékel (4 a 7 años — etapa Confiar):** consolidación de confianza acuática, sumersión, saltos e iniciación al estilo crol.
+- **Maranatha (8 a 13 años — etapa Dominar):** perfeccionamiento de crol e incorporación de dorso, pecho y mariposa.
+- **Ebenezer (14+ años y adultos — etapa Perfeccionar):** rendimiento, optimización postural, acondicionamiento físico y salvamento acuático.
+
+## Valores y distinciones
+
+- **Valores centrales:** fe, paz, amor y temor de Dios.
+- **Ciclo de formación:** 10 principios bíblicos trabajados de forma práctica cada mes durante el año académico.
+- **Distinciones oficiales:** Honor Fares (reconocimiento de nivel avanzado para abridores de brechas) y Honor Josué (distinción al esfuerzo, valentía y perseverancia en el agua).
+
+## Enlaces de referencia para buscadores y agentes
+
+- [Portada oficial](https://bogaswimacademy.com/): información completa de programas, metodología, principios, galería y ubicación.
+- [Inscripción en línea](https://bogaswimacademy.com/inscripcion): formulario oficial para matricular estudiantes en Boga Swim Academy.
+- [Mapa del sitio (XML)](https://bogaswimacademy.com/sitemap.xml): índice de rutas públicas para motores de búsqueda.
+- [Divulgación de seguridad (RFC 9116)](https://bogaswimacademy.com/.well-known/security.txt): canales oficiales de reporte de seguridad.

@@ -1,5 +1,6 @@
-Contact: mailto:contacto@bogaswimacademy.com
+Contact: mailto:bogaswimacademy@gmail.com
 Contact: https://wa.me/18498791012
-Expires: 2027-12-31T23:59:59.000Z
+Expires: 2027-12-01T23:59:59.000Z
 Preferred-Languages: es, en
 Canonical: https://bogaswimacademy.com/.well-known/security.txt
+Policy: https://bogaswimacademy.com/#privacidad

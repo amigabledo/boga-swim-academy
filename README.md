@@ -130,6 +130,12 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Despliegue del proyecto en Cloudflare Pages bajo la cuenta oficial de Boga Swim Academy (`bogaswimacademy`), manteniendo la propiedad y facturación del dominio directamente en la cuenta de la academia.
   * Vinculación nativa de los dominios personalizados `bogaswimacademy.com` y `www.bogaswimacademy.com` con registros DNS y certificados SSL automáticos.
   * Actualización de URLs canónicas, metadatos Open Graph / Twitter, datos estructurados Schema.org, `sitemap.xml`, `robots.txt`, `security.txt` y plantilla de correo de inscripción desde `boga-swim-academy.pages.dev` hacia `https://bogaswimacademy.com`.
+* **Endurecimiento integral de seguridad, indexación (Google/Bing) y centrado absoluto del preloader:**
+  * Configuración de seguridad en Cloudflare: TLS mínimo `1.2` con `TLS 1.3`, SSL `Full (Strict)`, `HSTS` de borde (`max-age=31536000; includeSubDomains; preload`), `Always Use HTTPS`, `Automatic HTTPS Rewrites`, `Early Hints`, `DNSSEC` activado y redirección canónica 301 de `www.bogaswimacademy.com` hacia `https://bogaswimacademy.com`.
+  * Protección DNS anti-suplantación y emisión de certificados: registros `SPF` (`v=spf1 -all`), `DMARC` (`p=reject`), revocación `DKIM` (`*._domainkey`) y registros `CAA` autorizados para Universal SSL.
+  * Creación de `public/llms.txt` (estándar `llmstxt.org`), actualización de `public/.well-known/security.txt` (RFC 9116 con correo oficial activo), `public/robots.txt` optimizado para Googlebot, Bingbot y buscadores de IA, enriquecimiento de `Schema.org` (`openingHoursSpecification`, `areaServed`, `logo`) e integración de **IndexNow** para indexación inmediata en Bing.
+  * Excepción `Cross-Origin-Resource-Policy: cross-origin` exclusivamente en `/assets/branding/og-preview.png` para garantizar la previsualización del logotipo en WhatsApp, redes sociales y validadores externos manteniendo `same-origin` y calificación **A+ (145/145)** en MDN HTTP Observatory para todo el sitio.
+  * Corrección de centrado absoluto del preloader en `index.html` y `src/index.css` (estilos críticos en `<head>`, `overflow-x: clip` y `scrollbar-gutter: stable` en `html`, precarga del logotipo y posicionamiento `top: 50%; left: 50%; transform: translate(-50%, -50%)`), eliminando desplazamientos horizontales al cargar la página.
 
 ---
 

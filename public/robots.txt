@@ -1,4 +1,32 @@
+# Boga Swim Academy — Política de rastreo para buscadores y agentes
+
 User-agent: *
 Allow: /
 
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Índice XML y contexto estructurado para modelos de lenguaje
 Sitemap: https://bogaswimacademy.com/sitemap.xml
+# LLMs: https://bogaswimacademy.com/llms.txt
