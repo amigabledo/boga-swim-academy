@@ -29,9 +29,9 @@ export const Storytelling: React.FC = () => {
                 <img
                   alt="Valores y fe vivencial en Boga Swim Academy"
                   className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
-                  src="/assets/gallery/girls-praying-boga.jpg"
-                  width={600}
-                  height={800}
+                  src="/assets/gallery/girls-praying-boga.webp"
+                  width={990}
+                  height={557}
                   loading="lazy"
                   decoding="async"
                 />
@@ -45,9 +45,9 @@ export const Storytelling: React.FC = () => {
                 <img
                   alt="Acompañamiento seguro y afectivo en el agua"
                   className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
-                  src="/assets/gallery/storytelling-right.jpg"
-                  width={600}
-                  height={800}
+                  src="/assets/gallery/storytelling-right.webp"
+                  width={680}
+                  height={680}
                   loading="lazy"
                   decoding="async"
                 />

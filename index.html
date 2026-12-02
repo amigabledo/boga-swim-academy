@@ -50,20 +50,12 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="preload" as="image" href="/assets/branding/logo-transparent.png" />
-    <link rel="preload" as="image" href="/assets/gallery/hero-kids-kicking.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/branding/logo-nav.png" />
+    <link rel="preload" as="image" href="/assets/gallery/hero-kids-kicking.webp" fetchpriority="high" />
 
-    <!-- Tipografía Google Fonts y Material Symbols optimizados (solo 42 iconos usados) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&icon_names=arrow_back,arrow_forward,auto_awesome,calendar_month,calendar_today,call,chat,check_circle,close,error,favorite,flag,fort,gavel,groups,handshake,health_and_safety,how_to_reg,lightbulb,location_on,mark_email_read,menu_book,military_tech,navigation,person,photo_camera,pool,reduce_capacity,schedule,scuba_diving,send,shield,shield_with_heart,spa,star,sync,timer,verified,verified_user,visibility,water_drop,workspace_premium&display=block"
-    />
+    <!-- Tipografías e iconos alojados localmente (precarga de fuentes críticas) -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/material-symbols-outlined.woff2" crossorigin />
 
     <!-- Estilos críticos del preloader en <head> para centrado exacto desde el primer fotograma -->
     <style>
@@ -190,7 +182,7 @@
 
         <!-- Logotipo centrado con precisión absoluta -->
         <img
-          src="/assets/branding/logo-transparent.png"
+          src="/assets/branding/logo-nav.png"
           alt="Boga Swim Academy"
           width="52"
           height="26"

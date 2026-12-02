@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Storytelling } from './components/Storytelling';
@@ -12,9 +12,16 @@ import { LocationSection } from './components/LocationSection';
 import { TestimonialsPlaceholder } from './components/TestimonialsPlaceholder';
 import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
-import { TermsOfServiceModal } from './components/TermsOfServiceModal';
-import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
-import { RegistrationPage } from './components/RegistrationPage';
+
+const TermsOfServiceModal = lazy(() =>
+  import('./components/TermsOfServiceModal').then((module) => ({ default: module.TermsOfServiceModal }))
+);
+const PrivacyPolicyModal = lazy(() =>
+  import('./components/PrivacyPolicyModal').then((module) => ({ default: module.PrivacyPolicyModal }))
+);
+const RegistrationPage = lazy(() =>
+  import('./components/RegistrationPage').then((module) => ({ default: module.RegistrationPage }))
+);
 
 const normalizePath = (pathname: string): string => {
   const clean = pathname.toLowerCase().replace(/\/+$/, '');
@@ -53,12 +60,12 @@ export const App: React.FC = () => {
     if ('fonts' in document) {
       Promise.race([
         document.fonts.ready,
-        new Promise((resolve) => setTimeout(resolve, 800))
+        new Promise((resolve) => setTimeout(resolve, 600))
       ]).then(() => {
-        setTimeout(dismissPreloader, 250);
+        setTimeout(dismissPreloader, 80);
       });
     } else {
-      setTimeout(dismissPreloader, 350);
+      setTimeout(dismissPreloader, 150);
     }
 
     const handleHash = () => {
@@ -139,7 +146,9 @@ export const App: React.FC = () => {
       {/* Contenido principal según la ruta */}
       <main className="w-full pt-20 bg-surface flex-1">
         {isRegistration ? (
-          <RegistrationPage onBackToHome={() => navigateTo('/')} />
+          <Suspense fallback={<div className="w-full bg-surface min-h-screen" />}>
+            <RegistrationPage onBackToHome={() => navigateTo('/')} />
+          </Suspense>
         ) : (
           <div className="flex flex-col w-full">
             {/* Portada y llamado inicial */}
@@ -185,24 +194,32 @@ export const App: React.FC = () => {
       />
 
       {/* Modales legales conforme a la legislación de República Dominicana */}
-      <TermsOfServiceModal
-        isOpen={showTerms}
-        onClose={() => {
-          setShowTerms(false);
-          if (window.location.hash === '#terminos') {
-            history.replaceState(null, '', window.location.pathname);
-          }
-        }}
-      />
-      <PrivacyPolicyModal
-        isOpen={showPrivacy}
-        onClose={() => {
-          setShowPrivacy(false);
-          if (window.location.hash === '#privacidad') {
-            history.replaceState(null, '', window.location.pathname);
-          }
-        }}
-      />
+      {showTerms && (
+        <Suspense fallback={null}>
+          <TermsOfServiceModal
+            isOpen={showTerms}
+            onClose={() => {
+              setShowTerms(false);
+              if (window.location.hash === '#terminos') {
+                history.replaceState(null, '', window.location.pathname);
+              }
+            }}
+          />
+        </Suspense>
+      )}
+      {showPrivacy && (
+        <Suspense fallback={null}>
+          <PrivacyPolicyModal
+            isOpen={showPrivacy}
+            onClose={() => {
+              setShowPrivacy(false);
+              if (window.location.hash === '#privacidad') {
+                history.replaceState(null, '', window.location.pathname);
+              }
+            }}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

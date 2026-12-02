@@ -54,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isHome = true }) => {
           <img
             alt="Boga Swim Academy"
             className="h-10 w-auto object-contain transition-transform group-hover:scale-105 duration-200"
-            src="/assets/branding/logo-transparent.png"
+            src="/assets/branding/logo-nav.png"
             width={79}
             height={40}
             decoding="async"

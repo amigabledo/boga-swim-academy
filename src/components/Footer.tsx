@@ -19,7 +19,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms, onOpenPrivacy }) =>
                 <img
                   alt="Boga Swim Academy"
                   className="h-9 w-auto object-contain brightness-0 invert"
-                  src="/assets/branding/logo-transparent.png"
+                  src="/assets/branding/logo-nav.png"
                   width={71}
                   height={36}
                   loading="lazy"
