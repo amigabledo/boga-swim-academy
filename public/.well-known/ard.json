@@ -1,0 +1,54 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "Boga Swim Academy",
+    "identifier": "bogaswimacademy.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:bogaswimacademy.com:docs:llms",
+      "displayName": "Guía oficial de Boga Swim Academy para agentes de IA",
+      "type": "text/markdown",
+      "url": "https://bogaswimacademy.com/llms.txt",
+      "description": "Resumen oficial estructurado de programas de natación por edad (Mekaddesh, Hidékel, Maranatha y Ebenezer), horarios, ubicación en Santo Domingo Oeste, principios formativos y contacto de Boga Swim Academy.",
+      "representativeQueries": [
+        "Horarios y dirección de Boga Swim Academy en Santo Domingo Oeste",
+        "Programas de natación para bebés, niños y adultos en Boga Swim Academy",
+        "Teléfono y WhatsApp oficial de admisiones de Boga Swim Academy"
+      ],
+      "tags": [
+        "natacion",
+        "academia",
+        "santo-domingo-oeste",
+        "clases-de-natacion"
+      ],
+      "trustManifest": {
+        "identity": "did:web:bogaswimacademy.com",
+        "publisher": "Boga Swim Academy",
+        "updatedAt": "2026-12-02T00:00:00Z"
+      }
+    },
+    {
+      "identifier": "urn:air:bogaswimacademy.com:web:inscripcion",
+      "displayName": "Formulario de inscripción en línea de Boga Swim Academy",
+      "type": "text/html",
+      "url": "https://bogaswimacademy.com/inscripcion",
+      "description": "Formulario oficial de inscripción en línea para nuevos alumnos desde 1 año hasta adultos en Boga Swim Academy, Santo Domingo Oeste.",
+      "representativeQueries": [
+        "Inscribir a mi hijo en clases de natación en Boga Swim Academy",
+        "Formulario de inscripción en línea de Boga Swim Academy",
+        "Cómo registrarse en clases de natación en Manoguayabo"
+      ],
+      "tags": [
+        "inscripcion",
+        "admisiones",
+        "natacion"
+      ],
+      "trustManifest": {
+        "identity": "did:web:bogaswimacademy.com",
+        "publisher": "Boga Swim Academy",
+        "updatedAt": "2026-12-02T00:00:00Z"
+      }
+    }
+  ]
+}
