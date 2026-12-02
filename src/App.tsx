@@ -91,12 +91,33 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Actualización de título según la ruta activa
+  // Actualización de título, descripción y URL canónica según la ruta activa
   useEffect(() => {
+    const metaDesc = document.querySelector('meta[name="description"]');
+    const canonicalLink = document.querySelector('link[rel="canonical"]');
+
     if (currentPath === '/inscripcion') {
       document.title = 'Inscripción en línea | Boga Swim Academy';
+      if (metaDesc) {
+        metaDesc.setAttribute(
+          'content',
+          'Completa el formulario de inscripción en línea de Boga Swim Academy en Santo Domingo Oeste. Clases de natación desde 1 año hasta adultos con técnica y valores.'
+        );
+      }
+      if (canonicalLink) {
+        canonicalLink.setAttribute('href', 'https://bogaswimacademy.com/inscripcion');
+      }
     } else {
       document.title = 'Boga Swim Academy | Formación acuática y valores';
+      if (metaDesc) {
+        metaDesc.setAttribute(
+          'content',
+          'Academia de natación en Santo Domingo Oeste que une la excelencia técnica en el agua con formación integral de carácter y principios de vida.'
+        );
+      }
+      if (canonicalLink) {
+        canonicalLink.setAttribute('href', 'https://bogaswimacademy.com/');
+      }
     }
   }, [currentPath]);
 

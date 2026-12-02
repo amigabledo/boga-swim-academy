@@ -45,11 +45,15 @@
     <meta name="twitter:image" content="https://bogaswimacademy.com/assets/branding/og-preview.png" />
     <meta name="twitter:image:alt" content="Logotipo oficial de Boga Swim Academy" />
 
-    <!-- Favicons de alta visibilidad para pestañas claras y oscuras -->
+    <!-- Favicons de alta visibilidad y múltiplos de 48 px para Google Search y navegadores -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" as="image" href="/assets/branding/logo-nav.png" />
     <link rel="preload" as="image" href="/assets/gallery/hero-kids-kicking.webp" fetchpriority="high" />
 
@@ -102,45 +106,63 @@
       }
     </style>
 
-    <!-- Datos estructurados Schema.org -->
+    <!-- Datos estructurados Schema.org (WebSite + SportsActivityLocation para nombre de marca y logo en Google) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SportsActivityLocation",
-        "name": "Boga Swim Academy",
-        "description": "Academia de natación en Santo Domingo Oeste que une la enseñanza técnica de natación con formación de valores y carácter.",
-        "telephone": "+1-849-879-1012",
-        "email": "bogaswimacademy@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Calle 10 de Arroyo Bonito de Manoguayabo #16",
-          "addressLocality": "Santo Domingo Oeste",
-          "addressRegion": "Santo Domingo",
-          "addressCountry": "DO"
-        },
-        "areaServed": {
-          "@type": "City",
-          "name": "Santo Domingo Oeste"
-        },
-        "openingHoursSpecification": [
+        "@graph": [
           {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Wednesday",
-            "opens": "16:30",
-            "closes": "19:00"
+            "@type": "WebSite",
+            "@id": "https://bogaswimacademy.com/#website",
+            "url": "https://bogaswimacademy.com/",
+            "name": "Boga Swim Academy",
+            "alternateName": ["Boga Swim Academy RD", "Boga Swim"],
+            "inLanguage": "es-DO"
           },
           {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Saturday",
-            "opens": "08:30",
-            "closes": "14:00"
+            "@type": "SportsActivityLocation",
+            "@id": "https://bogaswimacademy.com/#organization",
+            "name": "Boga Swim Academy",
+            "description": "Academia de natación en Santo Domingo Oeste que une la enseñanza técnica de natación con formación de valores y carácter.",
+            "telephone": "+1-849-879-1012",
+            "email": "bogaswimacademy@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Calle 10 de Arroyo Bonito de Manoguayabo #16",
+              "addressLocality": "Santo Domingo Oeste",
+              "addressRegion": "Santo Domingo",
+              "addressCountry": "DO"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "Santo Domingo Oeste"
+            },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Wednesday",
+                "opens": "16:30",
+                "closes": "19:00"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Saturday",
+                "opens": "08:30",
+                "closes": "14:00"
+              }
+            ],
+            "url": "https://bogaswimacademy.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://bogaswimacademy.com/assets/branding/favicon-512.png",
+              "width": 512,
+              "height": 512
+            },
+            "image": "https://bogaswimacademy.com/assets/branding/og-preview.png",
+            "sameAs": [
+              "https://instagram.com/bogaswimacademy"
+            ]
           }
-        ],
-        "url": "https://bogaswimacademy.com/",
-        "logo": "https://bogaswimacademy.com/assets/branding/logo-transparent.png",
-        "image": "https://bogaswimacademy.com/assets/branding/og-preview.png",
-        "sameAs": [
-          "https://instagram.com/bogaswimacademy"
         ]
       }
     </script>

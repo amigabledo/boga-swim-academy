@@ -145,6 +145,11 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Descarga y alojamiento local en `public/assets/fonts/` de `Plus Jakarta Sans` (fuente variable `400–800`, 27.3 KB en rango latino) y del subconjunto de 42 iconos de `Material Symbols Outlined` (19.1 KB) con precarga en `index.html`, `@font-face` con `font-display: swap` y caché inmutable de 1 año en `/assets/*`, eliminando por completo las peticiones bloqueantes a Google Fonts (`~750 ms` ahorrados en FCP/LCP) y todos los rastreadores de terceros (`0 trackers`).
   * Conversión a WebP optimizado de las 4 fotografías principales de carga inicial (`hero-kids-kicking.webp`, `storytelling-right.webp`, `girls-praying-boga.webp`, `program-mekaddesh.webp`) y generación del logotipo retina `logo-nav.png` (`200×101 px`, 5.2 KB) para cabecera, pie de página y preloader, ahorrando **255.6 KB (-57.6 %)** sin pérdida visual y conservando `logo-transparent.png` para Schema.org.
   * División de carga diferida (`React.lazy` + `Suspense`) en `src/App.tsx` para la página de inscripción (`RegistrationPage`) y los modales legales (`TermsOfServiceModal`, `PrivacyPolicyModal`), reduciendo 34.8 KB de JavaScript no utilizado en la portada inicial y afinando el cierre suave del preloader tras la carga local de fuentes.
+* **Identidad visual y nombre de marca en resultados de Google Search:**
+  * Generación del paquete completo de favicons múltiplos de 48 px (`favicon-48x48.png`, `favicon-96x96.png`, `favicon-192x192.png`, `favicon-512.png`, `apple-touch-icon.png` y `favicon.ico` multi-resolución) con margen seguro para el recorte circular de Google Search, junto con `public/site.webmanifest`.
+  * Incorporación de datos estructurados `WebSite` en `index.html` (`@graph` con `WebSite` + `SportsActivityLocation` y logotipo cuadrado `512×512`) para reforzar el nombre oficial **Boga Swim Academy** en Google.
+  * Actualización dinámica de `<meta name="description">` y `<link rel="canonical">` en `src/App.tsx` para diferenciar `/inscripcion` de la portada principal en buscadores.
+  * Excepción `Cross-Origin-Resource-Policy: cross-origin` en `public/_headers` para los archivos de favicon y logotipo oficial, garantizando rastreo sin restricciones por `Googlebot-Image` y preservando `same-origin` y calificación **A+ (145/145)** en el resto del sitio.
 
 ---
 
