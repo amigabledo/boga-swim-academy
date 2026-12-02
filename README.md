@@ -153,6 +153,8 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
 * **Desactivación de inyección RUM y compatibilidad Agentic Resource Discovery (ARD):**
   * Desactivación en Cloudflare del ruleset implícito de Web Analytics / RUM (`static.cloudflareinsights.com/beacon.min.js`), eliminando los errores de violación CSP en la consola y el panel Issues de Chrome DevTools y restaurando `Best Practices` a **100/100** con **0 rastreadores externos**.
   * Creación del manifiesto oficial `public/.well-known/ard.json` (especificación ARD v0.91 con identificadores `urn:air:bogaswimacademy.com:...`, enlaces a `/llms.txt` y `/inscripcion`, consultas representativas y `trustManifest`), enlazado mediante `<link rel="ard">` en `index.html` y servido con `Content-Type: application/json; charset=utf-8` y CORS en `public/_headers` para alcanzar **4/4 en Agentic Browsing**.
+* **Eliminación total de bloqueo de renderizado CSS (PageSpeed Insights):**
+  * Incorporación del plugin `inlineMainCssPlugin` en `vite.config.ts` para incrustar automáticamente la hoja de estilos compilada (`~8.1 kB` gzip) dentro de `dist/index.html` en producción (`11.17 kB` gzip totales), eliminando la última solicitud bloqueante de renderizado (`~150 ms`) y acortando la ruta crítica de red sin modificar el diseño visual ni debilitar la política CSP.
 
 ---
 
