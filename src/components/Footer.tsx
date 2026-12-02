@@ -20,7 +20,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms, onOpenPrivacy }) =>
                   alt="Boga Swim Academy"
                   className="h-9 w-auto object-contain brightness-0 invert"
                   src="/assets/branding/logo-transparent.png"
-                  width={36}
+                  width={71}
                   height={36}
                   loading="lazy"
                   decoding="async"
@@ -178,7 +178,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenTerms, onOpenPrivacy }) =>
         </div>
 
         <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-surface-container-highest/60 text-center sm:text-left">
-          <p>© {currentYear} Boga Swim Academy. Todos los derechos reservados. Excelencia en natación con propósito.</p>
+          <div className="flex flex-col gap-0.5 leading-relaxed">
+            <p>© {currentYear} Boga Swim Academy.</p>
+            <p>Todos los derechos reservados.</p>
+            <p>Excelencia en natación con propósito.</p>
+          </div>
           <div className="flex items-center gap-4 justify-center">
             <button
               onClick={onOpenTerms}

@@ -136,6 +136,11 @@ Sitio web oficial de **Boga Swim Academy**, academia de natación cristiana ubic
   * Creación de `public/llms.txt` (estándar `llmstxt.org`), actualización de `public/.well-known/security.txt` (RFC 9116 con correo oficial activo), `public/robots.txt` optimizado para Googlebot, Bingbot y buscadores de IA, enriquecimiento de `Schema.org` (`openingHoursSpecification`, `areaServed`, `logo`) e integración de **IndexNow** para indexación inmediata en Bing.
   * Excepción `Cross-Origin-Resource-Policy: cross-origin` exclusivamente en `/assets/branding/og-preview.png` para garantizar la previsualización del logotipo en WhatsApp, redes sociales y validadores externos manteniendo `same-origin` y calificación **A+ (145/145)** en MDN HTTP Observatory para todo el sitio.
   * Corrección de centrado absoluto del preloader en `index.html` y `src/index.css` (estilos críticos en `<head>`, `overflow-x: clip` y `scrollbar-gutter: stable` en `html`, precarga del logotipo y posicionamiento `top: 50%; left: 50%; transform: translate(-50%, -50%)`), eliminando desplazamientos horizontales al cargar la página.
+* **Optimización crítica de rendimiento (Web-Check / Lighthouse), refinamiento de Open Graph y pie de página:**
+  * Subconjunto optimizado de `Material Symbols Outlined` en `index.html` limitado a los 42 iconos utilizados en el sitio (`icon_names`), reduciendo la descarga de fuentes de **4.03 MB a 18.7 KB** (ahorro del 99.5%) y acelerando drásticamente el LCP y TTI.
+  * Optimización del logotipo transparente (`public/assets/branding/logo-transparent.png`) a resolución retina `400×202 px` (**378 KB a 13.5 KB**, ahorro del 96.4%) con dimensiones explícitas coincidentes en `Navbar.tsx`, `Footer.tsx` y preloader, además de precarga prioritaria (`fetchpriority="high"`) de la imagen de portada (`hero-kids-kicking.jpg`) y transición de opacidad 100% acelerada por GPU en el preloader.
+  * Eliminación de texto repetitivo en la tarjeta de enlace de WhatsApp y redes sociales (`og:description` y `twitter:description`): *«Clases desde 1 año hasta adultos que unen técnica acuática, carácter y valores de vida. ¡Inscripciones abiertas!»*.
+  * Organización del aviso de derechos de autor en `Footer.tsx` en tres líneas independientes: `© 2026 Boga Swim Academy.`, `Todos los derechos reservados.` y `Excelencia en natación con propósito.`.
 
 ---
 

@@ -45,7 +45,6 @@ html:not(.fonts-loaded) .material-symbols-outlined {
 /* Transición suave para el preloader */
 .preloader-hidden {
   opacity: 0 !important;
-  visibility: hidden !important;
   pointer-events: none !important;
 }
 
